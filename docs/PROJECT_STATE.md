@@ -1,13 +1,13 @@
 # Project State — Biratech Reel Studio
 
-Last updated: 2026-12-20 (end of Phase 5.6)
+Last updated: 2026-12-20 (end of Phase 6.6)
 
 ## Summary
 
 - **Product:** Biratech Reel Studio — local-first Windows desktop app (Electron/React/TypeScript) for AI-assisted Instagram Reel production, editing, rendering, publishing and analysis.
-- **Current phase:** none active. **Phase 5.6 complete** (Phase 5 Creative & AI video tools complete: whisper.cpp STT, Piper TTS, ComfyUI adapter, and motion graphic elements).
-- **Next command:** `Execute Phase 6.0` (= Phase 6.0 — FFmpeg render pipeline).
-- **Code written:** `whisperCpp.ts`, `fromTranscript.ts`, `piper.ts`, `Voiceover.tsx`, `comfyui.ts`, `CreativeStudio.tsx`, `elements/library.ts`, `Elements.tsx`, and unit/integration tests.
+- **Current phase:** none active. **Phase 6.6 complete** (Phase 6 Rendering & Export complete: render plan, FFmpeg runner, preflight checks, and ExportDialog).
+- **Next command:** `Execute Phase 7.0` (= Phase 7.0 — Instagram Graph API integration).
+- **Code written:** `src/shared/render/plan.ts`, `src/shared/render/preflight.ts`, `src/main/features/render/ffmpegRunner.ts`, `src/renderer/features/export/ExportDialog.tsx`, and unit tests in `tests/unit/render-plan.test.ts`.
 
 ## Completed phases
 

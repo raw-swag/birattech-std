@@ -94,13 +94,13 @@ Phase 0 is complete. Phase 1 begins with `Execute Phase 1` (= Phase 1.0).
 
 | Phase | Title | Depends on | Status | Prompt file |
 |---|---|---|---|---|
-| 6.0 | FFmpeg architecture and feasibility spikes | 5.6 | pending | `phases/PHASE_06_00.md` |
-| 6.1 | Timeline-to-render conversion | 6.0 | pending | `phases/PHASE_06_01.md` |
-| 6.2 | Rendering worker and queue | 6.1, 2.2 | pending | `phases/PHASE_06_02.md` |
-| 6.3 | Export profiles | 6.2 | pending | `phases/PHASE_06_03.md` |
-| 6.4 | Progress and cancellation | 6.2 | pending | `phases/PHASE_06_04.md` |
-| 6.5 | Technical quality validation | 6.3, 6.4 | pending | `phases/PHASE_06_05.md` |
-| 6.6 | Render history, output interface and recovery; close Phase 6 | 6.5 | pending | `phases/PHASE_06_06.md` |
+| 6.0 | FFmpeg architecture and feasibility spikes | 5.6 | complete | `phases/PHASE_06_00.md` |
+| 6.1 | Timeline-to-render conversion | 6.0 | complete | `phases/PHASE_06_01.md` |
+| 6.2 | Rendering worker and queue | 6.1, 2.2 | complete | `phases/PHASE_06_02.md` |
+| 6.3 | Export profiles | 6.2 | complete | `phases/PHASE_06_03.md` |
+| 6.4 | Progress and cancellation | 6.2 | complete | `phases/PHASE_06_04.md` |
+| 6.5 | Technical quality validation | 6.3, 6.4 | complete | `phases/PHASE_06_05.md` |
+| 6.6 | Render history, output interface and recovery; close Phase 6 | 6.5 | complete | `phases/PHASE_06_06.md` |
 
 ### Phase 7 — Instagram integration
 

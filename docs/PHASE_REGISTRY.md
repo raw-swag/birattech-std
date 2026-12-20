@@ -54,7 +54,7 @@ Phase 0 is complete. Phase 1 begins with `Execute Phase 1` (= Phase 1.0).
 
 | Phase | Title | Depends on | Status | Prompt file |
 |---|---|---|---|---|
-| 3.0 | AI provider abstraction | 2.4 | pending | `phases/PHASE_03_00.md` |
+| 3.0 | AI provider abstraction | 2.4 | complete | `phases/PHASE_03_00.md` |
 | 3.1 | Local LLM integration (Ollama / llama.cpp) | 3.0 | pending | `phases/PHASE_03_01.md` |
 | 3.2 | Brand-aware content strategist | 3.1, 2.0 | pending | `phases/PHASE_03_02.md` |
 | 3.3 | Idea generation and scoring | 3.2 | pending | `phases/PHASE_03_03.md` |

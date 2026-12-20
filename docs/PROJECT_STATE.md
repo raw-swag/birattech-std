@@ -1,13 +1,13 @@
 # Project State — Biratech Reel Studio
 
-Last updated: 2026-12-20 (end of Phase 2.4 — Phase 2 complete)
+Last updated: 2026-12-20 (end of Phase 3.0)
 
 ## Summary
 
 - **Product:** Biratech Reel Studio — local-first Windows desktop app (Electron/React/TypeScript) for AI-assisted Instagram Reel production, editing, rendering, publishing and analysis.
-- **Current phase:** none active. **Phase 2.4 complete** (metadata, tagging, search and previews). **Phase 2 complete.**
-- **Next command:** `Execute Phase 3.0` (= Phase 3.0 — AI provider abstraction).
-- **Code written:** `tags` & `asset_tags` tables (`src/main/db/schema/tags.ts`, `drizzle/0005_first_nightmare.sql`), indexed search (`drizzle/0006_assets_fts.sql`, `src/main/features/assets/search.ts`), tagging (`tags.ts`), duplicate merge (`duplicates.ts`), usage tracking (`usage.ts`), and `Filters` / `TagEditor` / `DuplicatesPanel` UI.
+- **Current phase:** none active. **Phase 3.0 complete** (AI provider abstraction).
+- **Next command:** `Execute Phase 3.1` (= Phase 3.1 — Local LLM integration (Ollama / llama.cpp)).
+- **Code written:** AI provider interfaces (`src/main/ai/types.ts`), structured-output JSON extraction & repair (`src/main/ai/structured.ts`), `AiProviderRegistry` (`src/main/ai/registry.ts`), `FakeLlmProvider` (`src/main/ai/testing/fakeProvider.ts`), `ai_providers`/`ai_models`/`ai_generations` tables (`src/main/db/schema/ai.ts`, `drizzle/0006_wandering_silhouette.sql`), `ai:*` IPC (`src/shared/ipc/ai.ts`), and `AiProvidersPanel` (`src/renderer/features/settings/AiProviders.tsx`).
 
 ## Completed phases
 

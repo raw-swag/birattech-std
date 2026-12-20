@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { defineChannel, defineEvent } from './define';
+import { AI_CHANNELS } from './ai';
 import { ASSET_CHANNELS, ASSET_EVENTS } from './assets';
 import { BRAND_CHANNELS } from './brand';
 import { LOG_CHANNELS } from './logs';
@@ -12,6 +13,7 @@ export const IPC_CHANNELS = {
   ...SETTINGS_CHANNELS,
   ...BRAND_CHANNELS,
   ...ASSET_CHANNELS,
+  ...AI_CHANNELS,
   'app:ping': defineChannel({
     name: 'app:ping',
     request: z.object({

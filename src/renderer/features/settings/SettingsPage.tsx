@@ -3,7 +3,6 @@ import { useState } from 'react';
 import {
   Badge,
   Button,
-  EmptyState,
   ErrorState,
   Input,
   Panel,
@@ -13,6 +12,7 @@ import {
 } from '../../design-system';
 import { listShortcuts } from '../../hooks/useShortcut';
 import { api } from '../../lib/api';
+import { AiProvidersPanel } from './AiProviders';
 
 export function SettingsPage() {
   const queryClient = useQueryClient();
@@ -210,12 +210,7 @@ export function SettingsPage() {
           {
             id: 'ai',
             label: 'AI Providers',
-            content: (
-              <EmptyState
-                title="AI Providers"
-                description="Ollama, llama.cpp, whisper.cpp, Piper, and ComfyUI configuration — Not implemented yet (planned in Phase 3.0 & Phase 5.3–5.5)."
-              />
-            ),
+            content: <AiProvidersPanel />,
           },
           {
             id: 'shortcuts',

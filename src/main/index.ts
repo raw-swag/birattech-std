@@ -1,5 +1,6 @@
 import { join } from 'path';
 import { app, BrowserWindow, dialog, protocol, session, shell } from 'electron';
+import { AiProviderRegistry } from './ai/registry';
 import { MEDIA_SCHEME, registerMediaProtocol } from './app/protocols';
 import { applySecurityHeaders, setupPermissionDenyAll } from './app/security';
 import { createMainWindow } from './app/window';
@@ -133,6 +134,7 @@ app.whenReady().then(() => {
   const settingsService = new SettingsService(dbHandle.db, appPaths.workspaceDir);
   const activityRepo = new ActivityLogRepository(dbHandle.db);
   const brandService = new BrandService(dbHandle.db, appPaths.workspaceDir);
+  const aiRegistry = new AiProviderRegistry(dbHandle.db);
   const jobRunner = new JobRunner(dbHandle.db, 2, (ev) => {
     emitToRenderer(mainWindow, 'jobs:progress', ev);
   });
@@ -310,6 +312,21 @@ app.whenReady().then(() => {
       }),
       'jobs:list': () => ({ jobs: jobRunner.queue.list() }),
       'jobs:cancel': (input) => ({ cancelled: jobRunner.cancel(input.id) }),
+      'ai:listProviders': () => ({ providers: aiRegistry.listProviders() }),
+      'ai:upsertProvider': (input) => aiRegistry.upsertProvider(input),
+      'ai:deleteProvider': (input) => {
+        aiRegistry.deleteProvider(input.id);
+        return { deleted: true as const };
+      },
+      'ai:checkHealth': (input) => {
+        const health = {
+          ok: false,
+          checkedAt: Date.now(),
+          message: 'Adapter not yet implemented (planned in Phase 3.1 / 5.x)',
+        };
+        aiRegistry.recordHealth(input.id, health);
+        return health;
+      },
     },
     devServerUrl,
   );

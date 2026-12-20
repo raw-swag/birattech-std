@@ -1,13 +1,13 @@
 # Project State — Biratech Reel Studio
 
-Last updated: 2026-12-20 (end of Phase 4.3)
+Last updated: 2026-12-20 (end of Phase 4.4)
 
 ## Summary
 
 - **Product:** Biratech Reel Studio — local-first Windows desktop app (Electron/React/TypeScript) for AI-assisted Instagram Reel production, editing, rendering, publishing and analysis.
-- **Current phase:** none active. **Phase 4.3 complete** (drag-and-drop editing).
-- **Next command:** `Execute Phase 4.4` (= Phase 4.4 — Trim and split).
-- **Code written:** `findSnapTarget` (`src/renderer/features/editor/interactions/snap.ts`), `computeClipDrop` (`dragClip.ts`), `computeTransformDrag` (`canvasHandles.ts`), and pointer-capture drag with coalesced undo in `ClipView.tsx`.
+- **Current phase:** none active. **Phase 4.4 complete** (trim, split, ripple delete, and speed ops).
+- **Next command:** `Execute Phase 4.5` (= Phase 4.5 — Keyframe editor).
+- **Code written:** `computeSpeedChange` / `clampClipSpeed` (`src/shared/timeline/ops/speed.ts`), `rippleDeleteClip` (`src/shared/timeline/ops/ripple.ts`), split-at-playhead in `Timeline.tsx`, and unit tests in `tests/unit/timeline/split-keyframes.test.ts`.
 
 ## Completed phases
 

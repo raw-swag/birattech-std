@@ -1,4 +1,5 @@
-import { Redo2, Undo2, ZoomIn, ZoomOut } from 'lucide-react';
+import { Redo2, Scissors, Undo2, ZoomIn, ZoomOut } from 'lucide-react';
+import { createId } from '@shared/ids';
 import { IconButton } from '../../../design-system';
 import { useEditorStore } from '../../../stores/editorStore';
 import { Playhead } from './Playhead';
@@ -6,7 +7,7 @@ import { Ruler } from './Ruler';
 import { TrackRow } from './Track';
 
 export function Timeline() {
-  const { project, currentFrame, pxPerFrame, selectedClipIds, setFrame, setZoom, selectClip, undo, redo } =
+  const { project, currentFrame, pxPerFrame, selectedClipIds, setFrame, setZoom, selectClip, dispatchOp, undo, redo } =
     useEditorStore();
 
   if (!project) {
@@ -29,6 +30,29 @@ export function Timeline() {
           </IconButton>
           <IconButton label="Redo" size="sm" onClick={redo}>
             <Redo2 className="h-4 w-4" />
+          </IconButton>
+          <IconButton
+            label="Split at playhead"
+            size="sm"
+            disabled={selectedClipIds.length !== 1}
+            onClick={() => {
+              const clipId = selectedClipIds[0];
+              if (!clipId) return;
+              const track = project.tracks.find((t) => t.clips.some((c) => c.id === clipId));
+              const clip = track?.clips.find((c) => c.id === clipId);
+              if (!track || !clip) return;
+              if (currentFrame > clip.startFrame && currentFrame < clip.startFrame + clip.durationFrames) {
+                dispatchOp({
+                  type: 'splitClip',
+                  trackId: track.id,
+                  clipId,
+                  atFrame: currentFrame,
+                  rightClipId: createId(),
+                });
+              }
+            }}
+          >
+            <Scissors className="h-4 w-4" />
           </IconButton>
         </div>
         <div className="flex items-center gap-1">

@@ -10,8 +10,17 @@ import { ensureAppDirectories, resolveAppPaths } from './core/paths';
 import { openDatabase, type DatabaseHandle } from './db/client';
 import { runMigrations } from './db/migrate';
 import { ActivityLogRepository } from './db/repositories/settings';
+import { purgeAsset } from './features/assets/delete';
+import {
+  createFolder,
+  deleteFolder,
+  listFolders,
+  moveAssetsToFolder,
+  renameFolder,
+} from './features/assets/folders';
 import { importAssets } from './features/assets/import';
-import { getAssetById, listAssets, softDeleteAsset } from './features/assets/trash';
+import { relinkAsset } from './features/assets/relink';
+import { getAssetById, listAssets, restoreAsset, softDeleteAsset } from './features/assets/trash';
 import { BrandService } from './features/brand/service';
 import { setLastCleanExit } from './features/projects/recovery';
 import { ProjectsService } from './features/projects/service';
@@ -224,6 +233,18 @@ app.whenReady().then(() => {
           input.base64Data,
           input.licenseNote,
         ),
+      'assets:pickDialog': async () => {
+        const res = await dialog.showOpenDialog({
+          properties: ['openFile', 'multiSelections'],
+          filters: [
+            {
+              name: 'Media Files',
+              extensions: ['mp4', 'mov', 'webm', 'mkv', 'mp3', 'wav', 'aac', 'm4a', 'png', 'jpg', 'jpeg', 'webp'],
+            },
+          ],
+        });
+        return { paths: res.canceled ? [] : res.filePaths };
+      },
       'assets:import': async (input) => ({
         imported: await importAssets(dbHandle!.db, appPaths.workspaceDir, input.paths, {
           storageMode: input.storageMode,
@@ -241,6 +262,24 @@ app.whenReady().then(() => {
       'assets:trash': (input) => {
         softDeleteAsset(dbHandle!.db, input.id);
         return { trashed: true as const };
+      },
+      'assets:restore': (input) => {
+        restoreAsset(dbHandle!.db, input.id);
+        return { restored: true as const };
+      },
+      'assets:purge': (input) => ({
+        purged: purgeAsset(dbHandle!.db, appPaths.workspaceDir, input.id),
+      }),
+      'assets:move': (input) => ({
+        moved: moveAssetsToFolder(dbHandle!.db, input.assetIds, input.folderId),
+      }),
+      'assets:relink': (input) => relinkAsset(dbHandle!.db, input.id, input.newPath),
+      'folders:list': () => ({ folders: listFolders(dbHandle!.db) }),
+      'folders:create': (input) => createFolder(dbHandle!.db, input.name, input.parentId),
+      'folders:rename': (input) => renameFolder(dbHandle!.db, input.id, input.name),
+      'folders:delete': (input) => {
+        deleteFolder(dbHandle!.db, input.id);
+        return { deleted: true as const };
       },
       'jobs:list': () => ({ jobs: jobRunner.queue.list() }),
       'jobs:cancel': (input) => ({ cancelled: jobRunner.cancel(input.id) }),

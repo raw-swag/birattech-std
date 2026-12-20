@@ -1,13 +1,13 @@
 # Project State — Biratech Reel Studio
 
-Last updated: 2026-12-20 (end of Phase 2.2)
+Last updated: 2026-12-20 (end of Phase 2.3)
 
 ## Summary
 
 - **Product:** Biratech Reel Studio — local-first Windows desktop app (Electron/React/TypeScript) for AI-assisted Instagram Reel production, editing, rendering, publishing and analysis.
-- **Current phase:** none active. **Phase 2.2 complete** (local media storage and job runner).
-- **Next command:** `Execute Phase 2.3` (= Phase 2.3 — Asset Library).
-- **Code written:** generic SQLite-backed `JobRunner` & `JobQueue` (`src/main/core/jobs/*`), `probeMediaFile` (`src/main/features/media/ffprobe.ts`), streamed SHA-256 `hashFileSha256`, `importAssets` with duplicate detection, soft-delete/restore (`src/main/features/assets/*`), `rrs-media://` protocol with 206 Range support (`src/main/app/media-response.ts`, `protocols.ts`), and `assets:*` / `jobs:*` IPC (`src/shared/ipc/assets.ts`).
+- **Current phase:** none active. **Phase 2.3 complete** (Asset Library).
+- **Next command:** `Execute Phase 2.4` (= Phase 2.4 — Metadata, tagging, search and previews).
+- **Code written:** `asset_folders`, `asset_folder_items`, `asset_usages` tables (`src/main/db/schema/asset-folders.ts`, `drizzle/0004_tense_marvel_zombies.sql`), folder CRUD, safe purge (canonical workspace prefix check; referenced files never unlinked), relink with SHA-256 check (`src/main/features/assets/{folders,delete,relink}.ts`), and virtualized `AssetLibraryPage` (`@tanstack/react-virtual`).
 
 ## Completed phases
 

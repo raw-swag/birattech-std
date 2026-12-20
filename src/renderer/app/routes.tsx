@@ -1,4 +1,5 @@
 import { Route, Routes } from 'react-router';
+import { AssetLibraryPage } from '../features/assets/AssetLibraryPage';
 import { BrandStudioPage } from '../features/brand/BrandStudioPage';
 import { DashboardPage } from '../features/dashboard/DashboardPage';
 import { DiagnosticsPage } from '../features/diagnostics/DiagnosticsPage';
@@ -45,16 +46,7 @@ export function AppRoutes() {
             />
           }
         />
-        <Route
-          path="assets"
-          element={
-            <NotImplemented
-              title="Asset Library"
-              description="Local media storage, tagging, search, and previews"
-              phase="Phase 2.3"
-            />
-          }
-        />
+        <Route path="assets" element={<AssetLibraryPage />} />
         <Route
           path="editor"
           element={

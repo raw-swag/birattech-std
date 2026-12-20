@@ -2,7 +2,20 @@ import { z } from 'zod';
 import { AssetSummarySchema, JobRecordSchema } from '../schemas/media-metadata';
 import { defineChannel, defineEvent } from './define';
 
+export const FolderSchema = z.object({
+  id: z.string(),
+  parentId: z.string().nullable(),
+  name: z.string(),
+});
+
 export const ASSET_CHANNELS = {
+  'assets:pickDialog': defineChannel({
+    name: 'assets:pickDialog',
+    request: z.object({}),
+    response: z.object({
+      paths: z.array(z.string()),
+    }),
+  }),
   'assets:import': defineChannel({
     name: 'assets:import',
     request: z.object({
@@ -36,6 +49,61 @@ export const ASSET_CHANNELS = {
     name: 'assets:trash',
     request: z.object({ id: z.string().min(1) }),
     response: z.object({ trashed: z.literal(true) }),
+  }),
+  'assets:restore': defineChannel({
+    name: 'assets:restore',
+    request: z.object({ id: z.string().min(1) }),
+    response: z.object({ restored: z.literal(true) }),
+  }),
+  'assets:purge': defineChannel({
+    name: 'assets:purge',
+    request: z.object({ id: z.string().min(1) }),
+    response: z.object({ purged: z.boolean() }),
+  }),
+  'assets:move': defineChannel({
+    name: 'assets:move',
+    request: z.object({
+      assetIds: z.array(z.string().min(1)).min(1),
+      folderId: z.string().nullable(),
+    }),
+    response: z.object({ moved: z.number().int() }),
+  }),
+  'assets:relink': defineChannel({
+    name: 'assets:relink',
+    request: z.object({
+      id: z.string().min(1),
+      newPath: z.string().min(1),
+    }),
+    response: z.object({
+      relinked: z.literal(true),
+      hashMatch: z.boolean(),
+    }),
+  }),
+  'folders:list': defineChannel({
+    name: 'folders:list',
+    request: z.object({}),
+    response: z.object({ folders: z.array(FolderSchema) }),
+  }),
+  'folders:create': defineChannel({
+    name: 'folders:create',
+    request: z.object({
+      name: z.string().trim().min(1).max(80),
+      parentId: z.string().nullable().default(null),
+    }),
+    response: FolderSchema,
+  }),
+  'folders:rename': defineChannel({
+    name: 'folders:rename',
+    request: z.object({
+      id: z.string().min(1),
+      name: z.string().trim().min(1).max(80),
+    }),
+    response: FolderSchema,
+  }),
+  'folders:delete': defineChannel({
+    name: 'folders:delete',
+    request: z.object({ id: z.string().min(1) }),
+    response: z.object({ deleted: z.literal(true) }),
   }),
   'jobs:list': defineChannel({
     name: 'jobs:list',

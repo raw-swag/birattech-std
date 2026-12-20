@@ -35,7 +35,7 @@ Phase 0 is complete. Phase 1 begins with `Execute Phase 1` (= Phase 1.0).
 | 1.0 | Project initialization and architecture setup | 0.0 | complete | `phases/PHASE_01_00.md` |
 | 1.1 | Electron main, preload and renderer architecture (secure IPC) | 1.0 | complete | `phases/PHASE_01_01.md` |
 | 1.2 | Application navigation and design system | 1.1 | complete | `phases/PHASE_01_02.md` |
-| 1.3 | Global state, configuration and logging | 1.2 | pending | `phases/PHASE_01_03.md` |
+| 1.3 | Global state, configuration and logging | 1.2 | complete | `phases/PHASE_01_03.md` |
 | 1.4 | SQLite setup and migrations | 1.3 | pending | `phases/PHASE_01_04.md` |
 | 1.5 | Local project persistence and recovery | 1.4 | pending | `phases/PHASE_01_05.md` |
 | 1.6 | Application settings and initial onboarding | 1.5 | pending | `phases/PHASE_01_06.md` |

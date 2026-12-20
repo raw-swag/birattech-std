@@ -120,14 +120,22 @@ export function Shell() {
           <span className="text-sm font-medium text-[var(--color-text)]">
             Biratech Reel Studio
           </span>
-          {import.meta.env.DEV && (
+          <div className="flex items-center gap-4">
             <NavLink
-              to="/design-system"
-              className="text-xs font-medium text-[var(--color-accent)] hover:underline"
+              to="/diagnostics"
+              className="text-xs font-medium text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:underline"
             >
-              Design System
+              Diagnostics
             </NavLink>
-          )}
+            {import.meta.env.DEV && (
+              <NavLink
+                to="/design-system"
+                className="text-xs font-medium text-[var(--color-accent)] hover:underline"
+              >
+                Design System
+              </NavLink>
+            )}
+          </div>
         </header>
         <main className="min-h-0 flex-1 overflow-auto">
           <ErrorBoundary>

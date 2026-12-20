@@ -1,7 +1,10 @@
-import { app, BrowserWindow, protocol, session } from 'electron';
+import { app, BrowserWindow, dialog, protocol, session, shell } from 'electron';
 import { MEDIA_SCHEME, registerMediaProtocol } from './app/protocols';
 import { applySecurityHeaders, setupPermissionDenyAll } from './app/security';
 import { createMainWindow } from './app/window';
+import { loadAppConfig } from './core/config';
+import { AppLogger } from './core/logger';
+import { ensureAppDirectories, resolveAppPaths } from './core/paths';
 import { emitToRenderer, registerIpcHandlers } from './ipc/register';
 
 protocol.registerSchemesAsPrivileged([
@@ -23,6 +26,31 @@ if (!gotTheLock) {
 
 let mainWindow: BrowserWindow | null = null;
 const devServerUrl = process.env['ELECTRON_RENDERER_URL'];
+const config = loadAppConfig(process.env, Boolean(devServerUrl));
+const appPaths = resolveAppPaths({
+  appDataDir: app.getPath('appData'),
+  documentsDir: app.getPath('documents'),
+  tempDir: app.getPath('temp'),
+  useWin32: process.platform === 'win32',
+});
+const logger = new AppLogger({
+  logsDir: appPaths.logsDir,
+  fallbackDir: appPaths.tempDir,
+  level: config.logLevel,
+  maxFileBytes: config.maxLogFileBytes,
+});
+
+process.on('uncaughtException', (error) => {
+  logger.fatal('main', 'Uncaught exception', error);
+  dialog.showErrorBox(
+    'Biratech Reel Studio — Unexpected Error',
+    `An unexpected error occurred: ${error.message}`,
+  );
+});
+
+process.on('unhandledRejection', (reason) => {
+  logger.error('main', 'Unhandled promise rejection', reason);
+});
 
 app.on('second-instance', () => {
   if (mainWindow) {
@@ -32,6 +60,16 @@ app.on('second-instance', () => {
 });
 
 app.whenReady().then(() => {
+  const dirCheck = ensureAppDirectories(appPaths);
+  if (!dirCheck.ok) {
+    logger.warn('startup', 'Some application directories could not be created', dirCheck.errors);
+  }
+  logger.info('startup', 'Application starting', {
+    platform: process.platform,
+    isDev: config.isDev,
+    logsDir: logger.getLogsDir(),
+  });
+
   registerMediaProtocol();
   applySecurityHeaders(session.defaultSession, devServerUrl);
   setupPermissionDenyAll(session.defaultSession);
@@ -49,11 +87,27 @@ app.whenReady().then(() => {
         platform: process.platform,
         isPackaged: app.isPackaged,
       }),
+      'logs:tail': (input) => ({
+        logsDir: logger.getLogsDir(),
+        usingFallback: logger.isUsingFallback(),
+        lines: logger.tail(input.limit),
+      }),
+      'logs:openFolder': async () => {
+        const errMsg = await shell.openPath(logger.getLogsDir());
+        return errMsg ? { opened: false, error: errMsg } : { opened: true };
+      },
+      'logs:write': (input) => {
+        logger.log(input.level, `renderer:${input.scope}`, input.message, input.data);
+        return { written: true as const };
+      },
     },
     devServerUrl,
   );
 
   mainWindow = createMainWindow(devServerUrl);
+  mainWindow.webContents.on('render-process-gone', (_event, details) => {
+    logger.fatal('renderer', 'Renderer process gone', details);
+  });
   mainWindow.webContents.once('did-finish-load', () => {
     emitToRenderer(mainWindow, 'app:status', { status: 'ready' });
   });
@@ -66,6 +120,7 @@ app.whenReady().then(() => {
 });
 
 app.on('before-quit', () => {
+  logger.info('shutdown', 'Application shutting down');
   emitToRenderer(mainWindow, 'app:status', { status: 'shutting-down' });
 });
 

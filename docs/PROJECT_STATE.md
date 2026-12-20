@@ -1,13 +1,13 @@
 # Project State — Biratech Reel Studio
 
-Last updated: 2026-12-20 (end of Phase 1.2)
+Last updated: 2026-12-20 (end of Phase 1.3)
 
 ## Summary
 
 - **Product:** Biratech Reel Studio — local-first Windows desktop app (Electron/React/TypeScript) for AI-assisted Instagram Reel production, editing, rendering, publishing and analysis.
-- **Current phase:** none active. **Phase 1.2 complete** (application navigation and design system).
-- **Next command:** `Execute Phase 1.3` (= Phase 1.3 — Global state, configuration and logging).
-- **Code written:** design tokens (`src/renderer/design-system/tokens.css`), UI primitives (`src/renderer/design-system/*`), shortcut registry (`src/renderer/hooks/useShortcut.ts`), app shell + 14 routes + dev-only `/design-system` (`src/renderer/app/Shell.tsx`, `routes.tsx`, `ErrorBoundary.tsx`, `NotImplemented.tsx`).
+- **Current phase:** none active. **Phase 1.3 complete** (global state, configuration and logging).
+- **Next command:** `Execute Phase 1.4` (= Phase 1.4 — SQLite setup and migrations).
+- **Code written:** structured JSON-lines rotating logger (`src/main/core/logger.ts`), secret/token redaction (`src/main/core/redact.ts`), Windows-safe paths (`src/main/core/paths.ts`), Zod config (`src/main/core/config.ts`), logs IPC (`src/shared/ipc/logs.ts`), global error handlers (`src/main/index.ts`), Zustand `useAppStore` (`src/renderer/stores/appStore.ts`), and Diagnostics log viewer (`src/renderer/features/diagnostics/DiagnosticsPage.tsx`).
 
 ## Completed phases
 
@@ -17,6 +17,7 @@ Last updated: 2026-12-20 (end of Phase 1.2)
 | 1.0 | Project initialization: package.json, lockfile, tsconfig refs, electron-vite, ESLint boundaries, Vitest, Tailwind, minimal window | 2026-12-20 |
 | 1.1 | Hardened Electron process model, CSP, navigation/permission guards, rrs-media:// deny-all skeleton, Zod-validated IPC, preload bridge, TanStack Query | 2026-12-20 |
 | 1.2 | Light theme design tokens, accessible UI primitives, shortcut registry, collapsible Shell, 14 honest routes, ErrorBoundary | 2026-12-20 |
+| 1.3 | Rotating JSON-lines logger with redaction, paths/config services, logs IPC, global error handlers, Zustand appStore, DiagnosticsPage | 2026-12-20 |
 
 ## Active / blocked
 

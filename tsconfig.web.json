@@ -18,6 +18,10 @@
       "@shared/*": ["./src/shared/*"]
     }
   },
-  "include": ["src/renderer/**/*.ts", "src/renderer/**/*.tsx"],
+  "include": [
+    "src/renderer/**/*.ts",
+    "src/renderer/**/*.tsx",
+    "tests/unit/design-system/**/*.tsx"
+  ],
   "references": [{ "path": "./tsconfig.shared.json" }]
 }

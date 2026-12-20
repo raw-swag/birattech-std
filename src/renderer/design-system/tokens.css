@@ -1,0 +1,47 @@
+:root {
+  color-scheme: light;
+
+  /* Brand & Surfaces (Light theme: Navy / White / Icy-Blue / Cyan) */
+  --color-bg: #f0f6fc;
+  --color-surface: #ffffff;
+  --color-surface-muted: #e6eff8;
+
+  --color-primary: #0f2544;
+  --color-primary-hover: #173663;
+  --color-primary-foreground: #ffffff;
+
+  --color-accent: #0e7490;
+  --color-accent-hover: #0891b2;
+  --color-accent-soft: #ecfeff;
+
+  --color-text: #0f172a;
+  --color-text-muted: #475569;
+  --color-border: #cbd5e1;
+
+  --color-danger: #b91c1c;
+  --color-danger-soft: #fef2f2;
+  --color-success: #15803d;
+  --color-success-soft: #f0fdf4;
+  --color-warning: #b45309;
+  --color-warning-soft: #fffbeb;
+
+  --font-sans: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'Cascadia Code', 'Consolas', ui-monospace, monospace;
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+*:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}

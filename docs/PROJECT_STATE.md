@@ -1,13 +1,13 @@
 # Project State — Biratech Reel Studio
 
-Last updated: 2026-12-20 (end of Phase 1.1)
+Last updated: 2026-12-20 (end of Phase 1.2)
 
 ## Summary
 
 - **Product:** Biratech Reel Studio — local-first Windows desktop app (Electron/React/TypeScript) for AI-assisted Instagram Reel production, editing, rendering, publishing and analysis.
-- **Current phase:** none active. **Phase 1.1 complete** (Electron main, preload and renderer architecture — secure IPC).
-- **Next command:** `Execute Phase 1.2` (= Phase 1.2 — Application navigation and design system).
-- **Code written:** hardened Electron window (`src/main/app/window.ts`, `security.ts`, `protocols.ts`), Zod-validated IPC (`src/shared/ipc/*`, `src/main/ipc/*`), frozen `window.api` preload (`src/preload/index.ts`), renderer `api` client + TanStack Query provider (`src/renderer/lib/api.ts`, `src/renderer/app/providers.tsx`).
+- **Current phase:** none active. **Phase 1.2 complete** (application navigation and design system).
+- **Next command:** `Execute Phase 1.3` (= Phase 1.3 — Global state, configuration and logging).
+- **Code written:** design tokens (`src/renderer/design-system/tokens.css`), UI primitives (`src/renderer/design-system/*`), shortcut registry (`src/renderer/hooks/useShortcut.ts`), app shell + 14 routes + dev-only `/design-system` (`src/renderer/app/Shell.tsx`, `routes.tsx`, `ErrorBoundary.tsx`, `NotImplemented.tsx`).
 
 ## Completed phases
 
@@ -16,6 +16,7 @@ Last updated: 2026-12-20 (end of Phase 1.1)
 | 0.0 | Architecture, DB design, roadmap, registry (81 units), risk register, 81 phase prompt files | 2026-12-20 |
 | 1.0 | Project initialization: package.json, lockfile, tsconfig refs, electron-vite, ESLint boundaries, Vitest, Tailwind, minimal window | 2026-12-20 |
 | 1.1 | Hardened Electron process model, CSP, navigation/permission guards, rrs-media:// deny-all skeleton, Zod-validated IPC, preload bridge, TanStack Query | 2026-12-20 |
+| 1.2 | Light theme design tokens, accessible UI primitives, shortcut registry, collapsible Shell, 14 honest routes, ErrorBoundary | 2026-12-20 |
 
 ## Active / blocked
 

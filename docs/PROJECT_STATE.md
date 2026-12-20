@@ -1,13 +1,13 @@
 # Project State — Biratech Reel Studio
 
-Last updated: 2026-12-20 (end of Phase 3.7 — Phase 3 complete)
+Last updated: 2026-12-20 (end of Phase 4.0)
 
 ## Summary
 
 - **Product:** Biratech Reel Studio — local-first Windows desktop app (Electron/React/TypeScript) for AI-assisted Instagram Reel production, editing, rendering, publishing and analysis.
-- **Current phase:** none active. **Phase 3.7 complete** (prompt management and generation history). **Phase 3 complete.**
-- **Next command:** `Execute Phase 4.0` (= Phase 4.0 — Timeline architecture (pure engine)).
-- **Code written:** `PromptService` with placeholder validation, versioning, and JSON prompt pack import/export (`src/main/features/prompts/service.ts`), `ai:listGenerations` & `prompts:*` IPC (`src/shared/ipc/ai.ts`), and `AiHistoryPage` (`/ai-history`).
+- **Current phase:** none active. **Phase 4.0 complete** (timeline architecture — pure engine).
+- **Next command:** `Execute Phase 4.1` (= Phase 4.1 — Video preview engine).
+- **Code written:** pure framework-independent timeline engine (`src/shared/timeline/{model,time,ops,history,validate,migrate}.ts`) with v2 schema, integer frame/microsecond math, pure `applyOp` with inverses, `TimelineHistory` with coalescing, and `validateTimeline`.
 
 ## Completed phases
 

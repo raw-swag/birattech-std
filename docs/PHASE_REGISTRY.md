@@ -67,7 +67,7 @@ Phase 0 is complete. Phase 1 begins with `Execute Phase 1` (= Phase 1.0).
 
 | Phase | Title | Depends on | Status | Prompt file |
 |---|---|---|---|---|
-| 4.0 | Timeline architecture (pure engine) | 3.7 | pending | `phases/PHASE_04_00.md` |
+| 4.0 | Timeline architecture (pure engine) | 3.7 | complete | `phases/PHASE_04_00.md` |
 | 4.1 | Video preview engine | 4.0, 2.2 | pending | `phases/PHASE_04_01.md` |
 | 4.2 | Media track and clip model in the UI | 4.1, 3.5 | pending | `phases/PHASE_04_02.md` |
 | 4.3 | Drag-and-drop editing | 4.2 | pending | `phases/PHASE_04_03.md` |

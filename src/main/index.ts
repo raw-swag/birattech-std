@@ -9,6 +9,7 @@ import { ensureAppDirectories, resolveAppPaths } from './core/paths';
 import { openDatabase, type DatabaseHandle } from './db/client';
 import { runMigrations } from './db/migrate';
 import { ActivityLogRepository } from './db/repositories/settings';
+import { BrandService } from './features/brand/service';
 import { setLastCleanExit } from './features/projects/recovery';
 import { ProjectsService } from './features/projects/service';
 import { SettingsService } from './features/settings/service';
@@ -110,6 +111,7 @@ app.whenReady().then(() => {
   const projectsService = new ProjectsService(dbHandle.db, appPaths.workspaceDir);
   const settingsService = new SettingsService(dbHandle.db, appPaths.workspaceDir);
   const activityRepo = new ActivityLogRepository(dbHandle.db);
+  const brandService = new BrandService(dbHandle.db);
 
   registerIpcHandlers(
     {
@@ -171,6 +173,30 @@ app.whenReady().then(() => {
           })),
         };
       },
+      'brand:get': () => brandService.getFull(),
+      'brand:updateProfile': (input) => brandService.repo.updateProfile(input),
+      'brand:upsertService': (input) => brandService.repo.upsertService(input),
+      'brand:deleteService': (input) => {
+        brandService.repo.deleteService(input.id);
+        return { deleted: true as const };
+      },
+      'brand:upsertPersona': (input) => brandService.repo.upsertPersona(input),
+      'brand:deletePersona': (input) => {
+        brandService.repo.deletePersona(input.id);
+        return { deleted: true as const };
+      },
+      'brand:upsertPillar': (input) => brandService.repo.upsertPillar(input),
+      'brand:deletePillar': (input) => {
+        brandService.repo.deletePillar(input.id);
+        return { deleted: true as const };
+      },
+      'brand:upsertFact': (input) => brandService.repo.upsertFact(input),
+      'brand:approveFact': (input) => brandService.repo.approveFact(input.id, input.approved),
+      'brand:deleteFact': (input) => {
+        brandService.repo.deleteFact(input.id);
+        return { deleted: true as const };
+      },
+      'brand:buildContext': (input) => brandService.buildContext(input.maxChars),
     },
     devServerUrl,
   );

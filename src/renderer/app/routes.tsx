@@ -1,4 +1,5 @@
 import { Route, Routes } from 'react-router';
+import { BrandStudioPage } from '../features/brand/BrandStudioPage';
 import { DashboardPage } from '../features/dashboard/DashboardPage';
 import { DiagnosticsPage } from '../features/diagnostics/DiagnosticsPage';
 import { OnboardingWizard } from '../features/onboarding/OnboardingWizard';
@@ -13,16 +14,7 @@ export function AppRoutes() {
     <Routes>
       <Route element={<Shell />}>
         <Route index element={<DashboardPage />} />
-        <Route
-          path="brand"
-          element={
-            <NotImplemented
-              title="Brand Studio"
-              description="Biratech brand profile, services, personas, pillars, and approved facts"
-              phase="Phase 2.0"
-            />
-          }
-        />
+        <Route path="brand" element={<BrandStudioPage />} />
         <Route
           path="strategy"
           element={

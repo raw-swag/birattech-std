@@ -44,7 +44,7 @@ Phase 0 is complete. Phase 1 begins with `Execute Phase 1` (= Phase 1.0).
 
 | Phase | Title | Depends on | Status | Prompt file |
 |---|---|---|---|---|
-| 2.0 | Biratech workspace and Brand Studio | 1.6 | pending | `phases/PHASE_02_00.md` |
+| 2.0 | Biratech workspace and Brand Studio | 1.6 | complete | `phases/PHASE_02_00.md` |
 | 2.1 | Brand configuration and design tokens | 2.0 | pending | `phases/PHASE_02_01.md` |
 | 2.2 | Local media storage | 2.1 | pending | `phases/PHASE_02_02.md` |
 | 2.3 | Asset Library | 2.2 | pending | `phases/PHASE_02_03.md` |

@@ -10,12 +10,12 @@ afterEach(cleanup);
 describe('Shell navigation', () => {
   it('renders top-level routes with honest Not implemented yet labels for unbuilt modules', () => {
     render(
-      <MemoryRouter initialEntries={['/brand']}>
+      <MemoryRouter initialEntries={['/strategy']}>
         <AppRoutes />
       </MemoryRouter>,
     );
 
-    expect(screen.getByRole('heading', { name: 'Brand Studio' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'AI Content Strategist' })).toBeInTheDocument();
     expect(screen.getByText(/Not implemented yet/i)).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('link', { name: 'Editor' }));

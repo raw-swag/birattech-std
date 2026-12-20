@@ -15,6 +15,13 @@
       "when": 1797754327642,
       "tag": "0001_noisy_celestials",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1797755026882,
+      "tag": "0002_curly_tiger_shark",
+      "breakpoints": true
     }
   ]
 }

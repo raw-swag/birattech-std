@@ -1,3 +1,4 @@
+import { join } from 'path';
 import { app, BrowserWindow, dialog, protocol, session, shell } from 'electron';
 import { MEDIA_SCHEME, registerMediaProtocol } from './app/protocols';
 import { applySecurityHeaders, setupPermissionDenyAll } from './app/security';
@@ -5,6 +6,8 @@ import { createMainWindow } from './app/window';
 import { loadAppConfig } from './core/config';
 import { AppLogger } from './core/logger';
 import { ensureAppDirectories, resolveAppPaths } from './core/paths';
+import { openDatabase, type DatabaseHandle } from './db/client';
+import { runMigrations } from './db/migrate';
 import { emitToRenderer, registerIpcHandlers } from './ipc/register';
 
 protocol.registerSchemesAsPrivileged([
@@ -25,6 +28,7 @@ if (!gotTheLock) {
 }
 
 let mainWindow: BrowserWindow | null = null;
+let dbHandle: DatabaseHandle | null = null;
 const devServerUrl = process.env['ELECTRON_RENDERER_URL'];
 const config = loadAppConfig(process.env, Boolean(devServerUrl));
 const appPaths = resolveAppPaths({
@@ -69,6 +73,29 @@ app.whenReady().then(() => {
     isDev: config.isDev,
     logsDir: logger.getLogsDir(),
   });
+
+  try {
+    const dbPath = join(appPaths.appDataDir, 'biratech-reel-studio.db');
+    const migrationsFolder = app.isPackaged
+      ? join(process.resourcesPath, 'drizzle')
+      : join(process.cwd(), 'drizzle');
+    dbHandle = openDatabase(dbPath);
+    const { backupPath } = runMigrations({
+      sqlite: dbHandle.sqlite,
+      db: dbHandle.db,
+      dbPath,
+      migrationsFolder,
+    });
+    logger.info('db', 'Database initialized and migrated', { dbPath, backupPath });
+  } catch (error) {
+    logger.fatal('db', 'Database initialization or migration failed', error);
+    dialog.showErrorBox(
+      'Biratech Reel Studio — Database Error',
+      `Failed to open or migrate the local database. Logs: ${logger.getLogsDir()}`,
+    );
+    app.quit();
+    return;
+  }
 
   registerMediaProtocol();
   applySecurityHeaders(session.defaultSession, devServerUrl);
@@ -122,6 +149,8 @@ app.whenReady().then(() => {
 app.on('before-quit', () => {
   logger.info('shutdown', 'Application shutting down');
   emitToRenderer(mainWindow, 'app:status', { status: 'shutting-down' });
+  dbHandle?.close();
+  dbHandle = null;
 });
 
 app.on('window-all-closed', () => {

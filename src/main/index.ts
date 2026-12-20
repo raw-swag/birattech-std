@@ -1,6 +1,10 @@
 import { join } from 'path';
 import { app, BrowserWindow, dialog, protocol, session, shell } from 'electron';
+import { z } from 'zod';
+import { OllamaAdapter } from './ai/adapters/ollama';
+import { OpenAiCompatibleAdapter } from './ai/adapters/openaiCompatible';
 import { AiProviderRegistry } from './ai/registry';
+import type { LlmProvider } from './ai/types';
 import { MEDIA_SCHEME, registerMediaProtocol } from './app/protocols';
 import { applySecurityHeaders, setupPermissionDenyAll } from './app/security';
 import { createMainWindow } from './app/window';
@@ -318,14 +322,67 @@ app.whenReady().then(() => {
         aiRegistry.deleteProvider(input.id);
         return { deleted: true as const };
       },
-      'ai:checkHealth': (input) => {
-        const health = {
-          ok: false,
-          checkedAt: Date.now(),
-          message: 'Adapter not yet implemented (planned in Phase 3.1 / 5.x)',
-        };
+      'ai:checkHealth': async (input) => {
+        const provider = aiRegistry.listProviders().find((p) => p.id === input.id);
+        if (!provider) {
+          return { ok: false, checkedAt: Date.now(), message: 'Provider not found' };
+        }
+        const endpoint = String(provider.config['endpoint'] ?? '');
+        let health;
+        if (provider.adapter === 'ollama') {
+          health = await new OllamaAdapter(provider.id, endpoint || 'http://localhost:11434').checkHealth();
+        } else if (provider.adapter === 'llamacpp') {
+          health = await new OpenAiCompatibleAdapter(provider.id, endpoint || 'http://localhost:8080').checkHealth();
+        } else {
+          health = {
+            ok: false,
+            checkedAt: Date.now(),
+            message: 'Adapter not yet implemented (planned in Phase 5.x)',
+          };
+        }
         aiRegistry.recordHealth(input.id, health);
         return health;
+      },
+      'ai:listModels': async (input) => {
+        const provider = aiRegistry.listProviders().find((p) => p.id === input.id);
+        if (!provider) return { models: [] };
+        const endpoint = String(provider.config['endpoint'] ?? '');
+        if (provider.adapter === 'ollama') {
+          return { models: await new OllamaAdapter(provider.id, endpoint || 'http://localhost:11434').listModels() };
+        }
+        if (provider.adapter === 'llamacpp') {
+          return { models: await new OpenAiCompatibleAdapter(provider.id, endpoint || 'http://localhost:8080').listModels() };
+        }
+        return { models: [] };
+      },
+      'ai:testGeneration': async (input) => {
+        const provider = aiRegistry.listProviders().find((p) => p.id === input.providerId);
+        if (!provider) {
+          return { ok: false, durationMs: 0, error: 'Provider not found' };
+        }
+        const endpoint = String(provider.config['endpoint'] ?? '');
+        let llm: LlmProvider | null = null;
+        if (provider.adapter === 'ollama') {
+          llm = new OllamaAdapter(provider.id, endpoint || 'http://localhost:11434');
+        } else if (provider.adapter === 'llamacpp') {
+          llm = new OpenAiCompatibleAdapter(provider.id, endpoint || 'http://localhost:8080');
+        }
+        if (!llm) {
+          return { ok: false, durationMs: 0, error: 'Adapter does not support LLM generation' };
+        }
+        const t0 = Date.now();
+        const res = await llm.generateStructured({
+          schema: z.object({ ok: z.boolean(), greeting: z.string() }),
+          system: 'Return ONLY JSON: {"ok": true, "greeting": "..."}',
+          user: 'Say hello to Biratech Reel Studio.',
+          params: { model: input.model, temperature: 0.2, maxTokens: 128 },
+        });
+        return {
+          ok: res.ok,
+          durationMs: Date.now() - t0,
+          ...(res.value !== undefined ? { output: res.value } : {}),
+          ...(res.errorCode ? { error: res.errorCode } : {}),
+        };
       },
     },
     devServerUrl,

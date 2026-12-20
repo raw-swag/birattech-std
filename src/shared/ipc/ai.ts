@@ -46,4 +46,24 @@ export const AI_CHANNELS = {
       message: z.string().optional(),
     }),
   }),
+  'ai:listModels': defineChannel({
+    name: 'ai:listModels',
+    request: z.object({ id: z.string().min(1) }),
+    response: z.object({
+      models: z.array(z.string()),
+    }),
+  }),
+  'ai:testGeneration': defineChannel({
+    name: 'ai:testGeneration',
+    request: z.object({
+      providerId: z.string().min(1),
+      model: z.string().min(1),
+    }),
+    response: z.object({
+      ok: z.boolean(),
+      durationMs: z.number().int(),
+      output: z.unknown().optional(),
+      error: z.string().optional(),
+    }),
+  }),
 } as const;

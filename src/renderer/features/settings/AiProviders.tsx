@@ -53,6 +53,20 @@ export function AiProvidersPanel() {
     },
   });
 
+  const [testModel, setTestModel] = useState('');
+  const testGen = useMutation({
+    mutationFn: (vars: { providerId: string; model: string }) =>
+      api.invoke('ai:testGeneration', vars),
+    onSuccess: (res) => {
+      pushToast(
+        res.ok
+          ? `Test generation succeeded in ${res.durationMs}ms`
+          : `Test generation failed: ${res.error ?? 'unknown'}`,
+        res.ok ? 'success' : 'error',
+      );
+    },
+  });
+
   const deleteMutation = useMutation({
     mutationFn: (id: string) => api.invoke('ai:deleteProvider', { id }),
     onSuccess: invalidate,
@@ -142,6 +156,24 @@ export function AiProvidersPanel() {
                   </Badge>
                 </div>
                 <div className="flex items-center gap-2">
+                  {p.kind === 'llm' && (
+                    <>
+                      <Input
+                        className="w-32"
+                        placeholder="Model name"
+                        value={testModel}
+                        onChange={(e) => setTestModel(e.target.value)}
+                      />
+                      <Button
+                        variant="secondary"
+                        size="sm"
+                        disabled={!testModel.trim() || testGen.isPending}
+                        onClick={() => testGen.mutate({ providerId: p.id, model: testModel.trim() })}
+                      >
+                        Test Gen
+                      </Button>
+                    </>
+                  )}
                   <Button
                     variant="secondary"
                     size="sm"

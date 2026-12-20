@@ -9,7 +9,7 @@ Rule: only record results of commands that were actually run. Include date, comm
 | Typecheck | Passed (`npm run typecheck` / `tsc -b`, 2026-12-20) |
 | Lint | Passed (`npm run lint` / `eslint .`, 2026-12-20) |
 | Unit tests | Passed (`npm run test` / `vitest run` — 17 unit files, 32 tests, 2026-12-20) |
-| Integration tests | Passed (`npm run test` / `vitest run` — 12 integration files, 16 tests, 2026-12-20) |
+| Integration tests | Passed (`npm run test` / `vitest run` — 13 integration files, 19 tests, 2026-12-20) |
 | E2E tests | n/a |
 | Build | Passed (`npm run build` / `electron-vite build`, 2026-12-20) |
 

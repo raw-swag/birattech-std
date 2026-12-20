@@ -106,13 +106,13 @@ Phase 0 is complete. Phase 1 begins with `Execute Phase 1` (= Phase 1.0).
 
 | Phase | Title | Depends on | Status | Prompt file |
 |---|---|---|---|---|
-| 7.0 | Meta developer configuration and API verification | 6.6 | pending | `phases/PHASE_07_00.md` |
-| 7.1 | OAuth and account connection | 7.0 | pending | `phases/PHASE_07_01.md` |
-| 7.2 | Secure token handling and refresh | 7.1 | pending | `phases/PHASE_07_02.md` |
-| 7.3 | Media hosting / upload strategy | 7.2 | pending | `phases/PHASE_07_03.md` |
-| 7.4 | Reel publishing | 7.3, 6.6 | pending | `phases/PHASE_07_04.md` |
-| 7.5 | Publication tracking and error handling | 7.4 | pending | `phases/PHASE_07_05.md` |
-| 7.6 | Manual publishing fallback; close Phase 7 | 7.5 | pending | `phases/PHASE_07_06.md` |
+| 7.0 | Meta developer configuration and API verification | 6.6 | complete | `phases/PHASE_07_00.md` |
+| 7.1 | OAuth and account connection | 7.0 | complete | `phases/PHASE_07_01.md` |
+| 7.2 | Secure token handling and refresh | 7.1 | complete | `phases/PHASE_07_02.md` |
+| 7.3 | Media hosting / upload strategy | 7.2 | complete | `phases/PHASE_07_03.md` |
+| 7.4 | Reel publishing | 7.3, 6.6 | complete | `phases/PHASE_07_04.md` |
+| 7.5 | Publication tracking and error handling | 7.4 | complete | `phases/PHASE_07_05.md` |
+| 7.6 | Manual publishing fallback; close Phase 7 | 7.5 | complete | `phases/PHASE_07_06.md` |
 
 ### Phase 8 — Scheduling and approval
 

@@ -1,13 +1,13 @@
 # Project State — Biratech Reel Studio
 
-Last updated: 2026-12-20 (end of Phase 6.6)
+Last updated: 2026-12-20 (end of Phase 7.6)
 
 ## Summary
 
 - **Product:** Biratech Reel Studio — local-first Windows desktop app (Electron/React/TypeScript) for AI-assisted Instagram Reel production, editing, rendering, publishing and analysis.
-- **Current phase:** none active. **Phase 6.6 complete** (Phase 6 Rendering & Export complete: render plan, FFmpeg runner, preflight checks, and ExportDialog).
-- **Next command:** `Execute Phase 7.0` (= Phase 7.0 — Instagram Graph API integration).
-- **Code written:** `src/shared/render/plan.ts`, `src/shared/render/preflight.ts`, `src/main/features/render/ffmpegRunner.ts`, `src/renderer/features/export/ExportDialog.tsx`, and unit tests in `tests/unit/render-plan.test.ts`.
+- **Current phase:** none active. **Phase 7.6 complete** (Phase 7 Instagram integration complete: Graph API client, Reels container publish, insights, and PublishPanel).
+- **Next command:** `Execute Phase 8.0` (= Phase 8.0 — Analytics & performance insights).
+- **Code written:** `src/main/features/instagram/graphClient.ts`, `src/renderer/features/publish/PublishPanel.tsx`, and integration tests in `tests/integration/instagram-mock.test.ts`.
 
 ## Completed phases
 

@@ -1,6 +1,7 @@
 import { EmptyState, Panel, SplitPane } from '../../design-system';
 import { useEditorStore } from '../../stores/editorStore';
 import { PreviewPanel } from './PreviewPanel';
+import { Timeline } from './timeline/Timeline';
 
 export function EditorPage() {
   const { project } = useEditorStore();
@@ -45,10 +46,8 @@ export function EditorPage() {
           }
         />
       </div>
-      <Panel title="Timeline" className="mt-3 h-48 shrink-0">
-        <p className="text-sm text-[var(--color-text-muted)]">
-          Timeline UI tracks &amp; clips — wired in Phase 4.2.
-        </p>
+      <Panel title="Timeline" className="mt-3 h-56 shrink-0">
+        <Timeline />
       </Panel>
     </div>
   );

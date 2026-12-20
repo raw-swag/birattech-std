@@ -74,9 +74,9 @@ Phase 0 is complete. Phase 1 begins with `Execute Phase 1` (= Phase 1.0).
 | 4.4 | Trim and split | 4.3 | complete | `phases/PHASE_04_04.md` |
 | 4.5 | Multi-track editing | 4.4 | complete | `phases/PHASE_04_05.md` |
 | 4.6 | Text and overlays, properties panel | 4.5, 2.1 | complete | `phases/PHASE_04_06.md` |
-| 4.7 | Audio editing | 4.5 | pending | `phases/PHASE_04_07.md` |
-| 4.8 | Undo, redo and autosave | 4.6, 4.7 | pending | `phases/PHASE_04_08.md` |
-| 4.9 | Project recovery and editor hardening | 4.8 | pending | `phases/PHASE_04_09.md` |
+| 4.7 | Audio editing | 4.5 | complete | `phases/PHASE_04_07.md` |
+| 4.8 | Undo, redo and autosave | 4.6, 4.7 | complete | `phases/PHASE_04_08.md` |
+| 4.9 | Project recovery and editor hardening | 4.8 | complete | `phases/PHASE_04_09.md` |
 
 ### Phase 5 — Creative and AI video tools
 

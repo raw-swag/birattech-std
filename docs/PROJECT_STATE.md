@@ -1,13 +1,13 @@
 # Project State — Biratech Reel Studio
 
-Last updated: 2026-12-20 (end of Phase 4.6)
+Last updated: 2026-12-20 (end of Phase 4.9)
 
 ## Summary
 
 - **Product:** Biratech Reel Studio — local-first Windows desktop app (Electron/React/TypeScript) for AI-assisted Instagram Reel production, editing, rendering, publishing and analysis.
-- **Current phase:** none active. **Phase 4.6 complete** (text and overlays, properties panel, and keyframes).
-- **Next command:** `Execute Phase 4.7` (= Phase 4.7 — Audio editing).
-- **Code written:** `TextStyleSchema` / `KeyframeSchema` (`src/shared/timeline/model.ts`), `layoutTextLines` (`src/shared/timeline/text/layout.ts`), `interpolateKeyframes` (`src/shared/timeline/ops/keyframes.ts`), `Properties.tsx`, `TextProps.tsx`, `TransformProps.tsx`, `KeyframeLane.tsx`, compositor text/keyframe rendering, and unit tests.
+- **Current phase:** none active. **Phase 4.9 complete** (Phase 4 Video editor core complete: audio editing, autosave/undo, recovery/relink, and 60-clip perf audit).
+- **Next command:** `Execute Phase 5.0` (= Phase 5.0 — AI video editing & captions).
+- **Code written:** Audio envelope/ducking/waveform (`envelope.ts`, `ducking.ts`, `waveform.ts`, `AudioClipView.tsx`), serialized `AutosaveController` (`src/shared/timeline/autosave.ts`), `RecoveryModal.tsx`, `relinkMissingMedia` (`relink.ts`), and unit/integration tests.
 
 ## Completed phases
 

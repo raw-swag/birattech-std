@@ -21,7 +21,8 @@
   "include": [
     "src/renderer/**/*.ts",
     "src/renderer/**/*.tsx",
-    "tests/unit/design-system/**/*.tsx"
+    "tests/unit/design-system/**/*.tsx",
+    "tests/unit/editor/**/*.ts"
   ],
   "references": [{ "path": "./tsconfig.shared.json" }]
 }

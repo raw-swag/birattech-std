@@ -14,6 +14,7 @@
     "noEmit": true,
     "paths": {
       "@main/*": ["./src/main/*"],
+      "@renderer/*": ["./src/renderer/*"],
       "@shared/*": ["./src/shared/*"]
     }
   },
@@ -25,5 +26,6 @@
     "src/preload/**/*.ts",
     "tests/**/*.ts"
   ],
+  "exclude": ["tests/unit/editor/**/*.ts"],
   "references": [{ "path": "./tsconfig.shared.json" }]
 }

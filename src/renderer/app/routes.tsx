@@ -4,6 +4,7 @@ import { AssetLibraryPage } from '../features/assets/AssetLibraryPage';
 import { BrandStudioPage } from '../features/brand/BrandStudioPage';
 import { DashboardPage } from '../features/dashboard/DashboardPage';
 import { DiagnosticsPage } from '../features/diagnostics/DiagnosticsPage';
+import { EditorPage } from '../features/editor/EditorPage';
 import { OnboardingWizard } from '../features/onboarding/OnboardingWizard';
 import { ProjectsPage } from '../features/projects/ProjectsPage';
 import { ScriptStudioPage } from '../features/scripts/ScriptStudioPage';
@@ -32,16 +33,7 @@ export function AppRoutes() {
           }
         />
         <Route path="assets" element={<AssetLibraryPage />} />
-        <Route
-          path="editor"
-          element={
-            <NotImplemented
-              title="Video Editor"
-              description="Multi-track timeline, preview compositor, and properties"
-              phase="Phase 4.2"
-            />
-          }
-        />
+        <Route path="editor" element={<EditorPage />} />
         <Route
           path="templates"
           element={

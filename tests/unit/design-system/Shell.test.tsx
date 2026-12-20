@@ -18,8 +18,8 @@ describe('Shell navigation', () => {
     expect(screen.getByRole('heading', { name: 'Creative & AI Tools' })).toBeInTheDocument();
     expect(screen.getByText(/Not implemented yet/i)).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('link', { name: 'Editor' }));
-    expect(screen.getByRole('heading', { name: 'Video Editor' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('link', { name: 'Templates' }));
+    expect(screen.getByRole('heading', { name: 'Templates' })).toBeInTheDocument();
     expect(screen.getByText(/Not implemented yet/i)).toBeInTheDocument();
   });
 });

@@ -46,6 +46,45 @@ export const TransitionSchema = z.object({
 
 export type Transition = z.infer<typeof TransitionSchema>;
 
+export const KEYFRAME_EASINGS = ['linear', 'easeIn', 'easeOut', 'easeInOut', 'hold'] as const;
+export type KeyframeEasing = (typeof KEYFRAME_EASINGS)[number];
+
+export const KeyframeSchema = z.object({
+  frame: z.number().int().nonnegative(),
+  value: z.number(),
+  easing: z.enum(KEYFRAME_EASINGS).default('linear'),
+});
+
+export type Keyframe = z.infer<typeof KeyframeSchema>;
+
+export const KeyframeTracksSchema = z.object({
+  x: z.array(KeyframeSchema).optional(),
+  y: z.array(KeyframeSchema).optional(),
+  scale: z.array(KeyframeSchema).optional(),
+  rotation: z.array(KeyframeSchema).optional(),
+  opacity: z.array(KeyframeSchema).optional(),
+});
+
+export type KeyframeTracks = z.infer<typeof KeyframeTracksSchema>;
+
+export const TextStyleSchema = z.object({
+  fontFamily: z.string().default('Inter'),
+  fontSize: z.number().positive().default(56),
+  fontWeight: z.number().int().min(100).max(900).default(700),
+  color: z.string().default('#FFFFFF'),
+  strokeColor: z.string().default('#000000'),
+  strokeWidth: z.number().nonnegative().default(0),
+  shadowColor: z.string().default('rgba(0,0,0,0.6)'),
+  shadowBlur: z.number().nonnegative().default(0),
+  backgroundColor: z.string().optional(),
+  align: z.enum(['left', 'center', 'right']).default('center'),
+  lineHeight: z.number().positive().default(1.2),
+  letterSpacing: z.number().default(0),
+  maxWidth: z.number().positive().default(900),
+});
+
+export type TextStyle = z.infer<typeof TextStyleSchema>;
+
 export const ClipSchema = z.object({
   id: z.string().min(1),
   assetId: z.string().optional(),
@@ -57,6 +96,8 @@ export const ClipSchema = z.object({
   speed: z.number().positive().default(1),
   transform: TransformSchema.default({ x: 0, y: 0, scale: 1, rotation: 0, opacity: 1 }),
   audio: AudioPropsSchema.default({ volume: 1, fadeInFrames: 0, fadeOutFrames: 0 }),
+  textStyle: TextStyleSchema.optional(),
+  keyframes: KeyframeTracksSchema.optional(),
   transitionOut: TransitionSchema.optional(),
 });
 

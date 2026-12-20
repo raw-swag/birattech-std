@@ -1,13 +1,13 @@
 # Project State — Biratech Reel Studio
 
-Last updated: 2026-12-20 (end of Phase 4.5)
+Last updated: 2026-12-20 (end of Phase 4.6)
 
 ## Summary
 
 - **Product:** Biratech Reel Studio — local-first Windows desktop app (Electron/React/TypeScript) for AI-assisted Instagram Reel production, editing, rendering, publishing and analysis.
-- **Current phase:** none active. **Phase 4.5 complete** (multi-track editing and transitions).
-- **Next command:** `Execute Phase 4.6` (= Phase 4.6 — Text and overlays, properties panel).
-- **Code written:** `TransitionSchema` / `solo` (`src/shared/timeline/model.ts`), `src/shared/timeline/ops/track.ts`, `src/shared/timeline/ops/transition.ts`, `src/renderer/features/editor/panels/TrackManager.tsx`, transition/solo support in `src/renderer/features/editor/engine/compositor.ts`, `docs/TRANSITION_MATRIX.md`, and unit tests in `tests/unit/timeline/multitrack-transitions.test.ts`.
+- **Current phase:** none active. **Phase 4.6 complete** (text and overlays, properties panel, and keyframes).
+- **Next command:** `Execute Phase 4.7` (= Phase 4.7 — Audio editing).
+- **Code written:** `TextStyleSchema` / `KeyframeSchema` (`src/shared/timeline/model.ts`), `layoutTextLines` (`src/shared/timeline/text/layout.ts`), `interpolateKeyframes` (`src/shared/timeline/ops/keyframes.ts`), `Properties.tsx`, `TextProps.tsx`, `TransformProps.tsx`, `KeyframeLane.tsx`, compositor text/keyframe rendering, and unit tests.
 
 ## Completed phases
 

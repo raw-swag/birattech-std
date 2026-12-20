@@ -1,5 +1,7 @@
 import type { Clip, TimelineProject, TrackKind } from '@shared/timeline/model';
 import { computeTransitionProgress } from '@shared/timeline/ops/transition';
+import { interpolateKeyframes } from '@shared/timeline/ops/keyframes';
+import { layoutTextLines } from '@shared/timeline/text/layout';
 
 export interface ActiveLayer {
   trackId: string;
@@ -85,22 +87,70 @@ export function renderFrame(
   const layers = computeActiveLayers(project, frame);
   for (const layer of layers) {
     const { clip } = layer;
+    const localFrame = frame - clip.startFrame;
+    const kf = clip.keyframes;
+    const tx = interpolateKeyframes(kf?.x, localFrame, clip.transform.x);
+    const ty = interpolateKeyframes(kf?.y, localFrame, clip.transform.y);
+    const tScale = interpolateKeyframes(kf?.scale, localFrame, clip.transform.scale);
+    const tRot = interpolateKeyframes(kf?.rotation, localFrame, clip.transform.rotation);
+    const tOpacity = interpolateKeyframes(kf?.opacity, localFrame, clip.transform.opacity);
+
     ctx.save();
-    ctx.globalAlpha = clip.transform.opacity * (layer.transitionAlpha ?? 1);
+    ctx.globalAlpha = tOpacity * (layer.transitionAlpha ?? 1);
     ctx.translate(
-      width / 2 + clip.transform.x + (layer.transitionOffsetX ?? 0),
-      height / 2 + clip.transform.y,
+      width / 2 + tx + (layer.transitionOffsetX ?? 0),
+      height / 2 + ty,
     );
-    ctx.rotate((clip.transform.rotation * Math.PI) / 180);
-    const scale = clip.transform.scale * (layer.transitionScale ?? 1);
+    ctx.rotate((tRot * Math.PI) / 180);
+    const scale = tScale * (layer.transitionScale ?? 1);
     ctx.scale(scale, scale);
 
     if (clip.textContent) {
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = 'bold 56px sans-serif';
-      ctx.textAlign = 'center';
+      const style = clip.textStyle;
+      const fontSize = style?.fontSize ?? 56;
+      const fontWeight = style?.fontWeight ?? 700;
+      const fontFamily = style?.fontFamily ?? 'sans-serif';
+      const lineHeight = style?.lineHeight ?? 1.2;
+      const maxWidth = style?.maxWidth ?? 900;
+      const layout = layoutTextLines({
+        text: clip.textContent,
+        fontSize,
+        lineHeight,
+        maxWidth,
+        letterSpacing: style?.letterSpacing ?? 0,
+      });
+
+      ctx.font = `${fontWeight} ${fontSize}px ${fontFamily}`;
+      ctx.textAlign = style?.align ?? 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(clip.textContent, 0, 0);
+
+      if (style?.backgroundColor) {
+        ctx.fillStyle = style.backgroundColor;
+        const pad = 16;
+        ctx.fillRect(
+          -maxWidth / 2 - pad,
+          -layout.totalHeight / 2 - pad,
+          maxWidth + pad * 2,
+          layout.totalHeight + pad * 2,
+        );
+      }
+
+      if (style?.shadowBlur && style.shadowBlur > 0) {
+        ctx.shadowColor = style.shadowColor;
+        ctx.shadowBlur = style.shadowBlur;
+      }
+
+      const startY = -((layout.lines.length - 1) * layout.lineHeightPx) / 2;
+      layout.lines.forEach((line, idx) => {
+        const yPos = startY + idx * layout.lineHeightPx;
+        if (style?.strokeWidth && style.strokeWidth > 0) {
+          ctx.strokeStyle = style.strokeColor;
+          ctx.lineWidth = style.strokeWidth;
+          ctx.strokeText(line, 0, yPos);
+        }
+        ctx.fillStyle = style?.color ?? '#FFFFFF';
+        ctx.fillText(line, 0, yPos);
+      });
     } else if (clip.assetId) {
       const media = options.resolveMedia?.(clip.assetId) ?? null;
       if (media) {

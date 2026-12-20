@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { defineChannel, defineEvent } from './define';
+import { ASSET_CHANNELS, ASSET_EVENTS } from './assets';
 import { BRAND_CHANNELS } from './brand';
 import { LOG_CHANNELS } from './logs';
 import { PROJECT_CHANNELS } from './projects';
@@ -10,6 +11,7 @@ export const IPC_CHANNELS = {
   ...PROJECT_CHANNELS,
   ...SETTINGS_CHANNELS,
   ...BRAND_CHANNELS,
+  ...ASSET_CHANNELS,
   'app:ping': defineChannel({
     name: 'app:ping',
     request: z.object({
@@ -43,6 +45,7 @@ export const IPC_CHANNEL_NAMES = Object.keys(IPC_CHANNELS) as ChannelName[];
 
 export const IPC_EVENTS = {
   ...SETTINGS_EVENTS,
+  ...ASSET_EVENTS,
   'app:status': defineEvent({
     name: 'app:status',
     payload: z.object({

@@ -4,11 +4,14 @@ import { MEDIA_SCHEME, registerMediaProtocol } from './app/protocols';
 import { applySecurityHeaders, setupPermissionDenyAll } from './app/security';
 import { createMainWindow } from './app/window';
 import { loadAppConfig } from './core/config';
+import { JobRunner } from './core/jobs/runner';
 import { AppLogger } from './core/logger';
 import { ensureAppDirectories, resolveAppPaths } from './core/paths';
 import { openDatabase, type DatabaseHandle } from './db/client';
 import { runMigrations } from './db/migrate';
 import { ActivityLogRepository } from './db/repositories/settings';
+import { importAssets } from './features/assets/import';
+import { getAssetById, listAssets, softDeleteAsset } from './features/assets/trash';
 import { BrandService } from './features/brand/service';
 import { setLastCleanExit } from './features/projects/recovery';
 import { ProjectsService } from './features/projects/service';
@@ -104,7 +107,7 @@ app.whenReady().then(() => {
     return;
   }
 
-  registerMediaProtocol();
+  registerMediaProtocol(dbHandle.db);
   applySecurityHeaders(session.defaultSession, devServerUrl);
   setupPermissionDenyAll(session.defaultSession);
 
@@ -112,6 +115,10 @@ app.whenReady().then(() => {
   const settingsService = new SettingsService(dbHandle.db, appPaths.workspaceDir);
   const activityRepo = new ActivityLogRepository(dbHandle.db);
   const brandService = new BrandService(dbHandle.db, appPaths.workspaceDir);
+  const jobRunner = new JobRunner(dbHandle.db, 2, (ev) => {
+    emitToRenderer(mainWindow, 'jobs:progress', ev);
+  });
+  jobRunner.queue.markInterruptedOnStartup();
 
   registerIpcHandlers(
     {
@@ -217,6 +224,26 @@ app.whenReady().then(() => {
           input.base64Data,
           input.licenseNote,
         ),
+      'assets:import': async (input) => ({
+        imported: await importAssets(dbHandle!.db, appPaths.workspaceDir, input.paths, {
+          storageMode: input.storageMode,
+          ffprobePath: settingsService.getAll()['tools.ffprobePath'],
+        }),
+      }),
+      'assets:get': (input) => {
+        const asset = getAssetById(dbHandle!.db, input.id);
+        if (!asset) throw new Error(`Asset "${input.id}" not found`);
+        return asset;
+      },
+      'assets:list': (input) => ({
+        assets: listAssets(dbHandle!.db, input.includeTrashed ?? false),
+      }),
+      'assets:trash': (input) => {
+        softDeleteAsset(dbHandle!.db, input.id);
+        return { trashed: true as const };
+      },
+      'jobs:list': () => ({ jobs: jobRunner.queue.list() }),
+      'jobs:cancel': (input) => ({ cancelled: jobRunner.cancel(input.id) }),
     },
     devServerUrl,
   );

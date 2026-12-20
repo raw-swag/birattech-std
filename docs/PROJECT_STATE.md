@@ -1,13 +1,13 @@
 # Project State — Biratech Reel Studio
 
-Last updated: 2026-12-20 (end of Phase 2.1)
+Last updated: 2026-12-20 (end of Phase 2.2)
 
 ## Summary
 
 - **Product:** Biratech Reel Studio — local-first Windows desktop app (Electron/React/TypeScript) for AI-assisted Instagram Reel production, editing, rendering, publishing and analysis.
-- **Current phase:** none active. **Phase 2.1 complete** (brand configuration and design tokens).
-- **Next command:** `Execute Phase 2.2` (= Phase 2.2 — Local media storage).
-- **Code written:** `BrandTokens` schema & WCAG contrast/hex utilities (`src/shared/schemas/brand-tokens.ts`), minimal `assets` + `brand_colors` + `brand_fonts` tables (`src/main/db/schema/assets.ts`, `brand.ts`, `drizzle/0003_moaning_expediter.sql`), font/logo header validators (`src/main/features/fonts/validate.ts`, `brand/logo.ts`), `buildBrandTokens` (`src/main/features/brand/tokens.ts`), and `BrandTokensPanel` (Colors, Typography, 9:16 Reel Preview).
+- **Current phase:** none active. **Phase 2.2 complete** (local media storage and job runner).
+- **Next command:** `Execute Phase 2.3` (= Phase 2.3 — Asset Library).
+- **Code written:** generic SQLite-backed `JobRunner` & `JobQueue` (`src/main/core/jobs/*`), `probeMediaFile` (`src/main/features/media/ffprobe.ts`), streamed SHA-256 `hashFileSha256`, `importAssets` with duplicate detection, soft-delete/restore (`src/main/features/assets/*`), `rrs-media://` protocol with 206 Range support (`src/main/app/media-response.ts`, `protocols.ts`), and `assets:*` / `jobs:*` IPC (`src/shared/ipc/assets.ts`).
 
 ## Completed phases
 

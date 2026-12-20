@@ -105,6 +105,79 @@ export const ASSET_CHANNELS = {
     request: z.object({ id: z.string().min(1) }),
     response: z.object({ deleted: z.literal(true) }),
   }),
+  'assets:search': defineChannel({
+    name: 'assets:search',
+    request: z.object({
+      q: z.string().optional(),
+      kind: z.string().optional(),
+      tag: z.string().optional(),
+      orientation: z.enum(['portrait', 'landscape', 'square']).optional(),
+      limit: z.number().int().min(1).max(200).optional(),
+      offset: z.number().int().min(0).optional(),
+    }),
+    response: z.object({
+      assets: z.array(AssetSummarySchema),
+      total: z.number().int(),
+    }),
+  }),
+  'assets:addTag': defineChannel({
+    name: 'assets:addTag',
+    request: z.object({
+      assetId: z.string().min(1),
+      tagName: z.string().trim().min(1).max(40),
+    }),
+    response: z.object({ id: z.string(), name: z.string() }),
+  }),
+  'assets:removeTag': defineChannel({
+    name: 'assets:removeTag',
+    request: z.object({
+      assetId: z.string().min(1),
+      tagId: z.string().min(1),
+    }),
+    response: z.object({ removed: z.literal(true) }),
+  }),
+  'assets:listTags': defineChannel({
+    name: 'assets:listTags',
+    request: z.object({
+      assetId: z.string().optional(),
+    }),
+    response: z.object({
+      tags: z.array(z.object({ id: z.string(), name: z.string() })),
+    }),
+  }),
+  'assets:duplicates': defineChannel({
+    name: 'assets:duplicates',
+    request: z.object({}),
+    response: z.object({
+      groups: z.array(
+        z.object({
+          sha256: z.string(),
+          assets: z.array(AssetSummarySchema),
+        }),
+      ),
+    }),
+  }),
+  'assets:mergeDuplicates': defineChannel({
+    name: 'assets:mergeDuplicates',
+    request: z.object({
+      keepId: z.string().min(1),
+      removeIds: z.array(z.string().min(1)).min(1),
+    }),
+    response: z.object({ merged: z.number().int() }),
+  }),
+  'assets:usages': defineChannel({
+    name: 'assets:usages',
+    request: z.object({ assetId: z.string().min(1) }),
+    response: z.object({
+      usages: z.array(
+        z.object({
+          projectId: z.string(),
+          clipCount: z.number().int(),
+          lastSeenAt: z.number().int(),
+        }),
+      ),
+    }),
+  }),
   'jobs:list': defineChannel({
     name: 'jobs:list',
     request: z.object({}),

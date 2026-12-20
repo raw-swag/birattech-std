@@ -17,6 +17,8 @@ import {
 } from '../../design-system';
 import { api } from '../../lib/api';
 import { useAssetLibraryStore } from './assetStore';
+import { AssetFilters } from './Filters';
+import { TagEditor } from './TagEditor';
 
 export function AssetLibraryView({ assets }: { assets: AssetSummary[] }) {
   const parentRef = useRef<HTMLDivElement | null>(null);
@@ -86,10 +88,23 @@ export function AssetLibraryPage() {
   const { activeId, showTrash, setShowTrash } = useAssetLibraryStore();
   const [newFolderName, setNewFolderName] = useState('');
   const [purgeTarget, setPurgeTarget] = useState<AssetSummary | null>(null);
+  const [filters, setFilters] = useState({ q: '', kind: '', orientation: '' });
 
+  const hasSearch = Boolean(filters.q || filters.kind || filters.orientation);
   const assetsQuery = useQuery({
-    queryKey: ['assets:list', showTrash],
-    queryFn: () => api.invoke('assets:list', { includeTrashed: showTrash }),
+    queryKey: ['assets:list', showTrash, filters],
+    queryFn: async () => {
+      if (hasSearch && !showTrash) {
+        return api.invoke('assets:search', {
+          ...(filters.q ? { q: filters.q } : {}),
+          ...(filters.kind ? { kind: filters.kind } : {}),
+          ...(filters.orientation
+            ? { orientation: filters.orientation as 'portrait' | 'landscape' | 'square' }
+            : {}),
+        });
+      }
+      return api.invoke('assets:list', { includeTrashed: showTrash });
+    },
   });
 
   const foldersQuery = useQuery({
@@ -219,7 +234,15 @@ export function AssetLibraryPage() {
           }
           right={
             <div className="grid gap-4 pl-2 lg:grid-cols-3">
-              <div className="lg:col-span-2">
+              <div className="space-y-3 lg:col-span-2">
+                {!showTrash && (
+                  <AssetFilters
+                    q={filters.q}
+                    kind={filters.kind}
+                    orientation={filters.orientation}
+                    onChange={setFilters}
+                  />
+                )}
                 {assetsQuery.isLoading ? (
                   <Skeleton className="h-64 w-full" />
                 ) : assetsQuery.isError ? (
@@ -264,6 +287,7 @@ export function AssetLibraryPage() {
                         </div>
                       )}
                     </div>
+                    <TagEditor assetId={activeAsset.id} />
                     <div className="flex gap-2 pt-2">
                       {activeAsset.deletedAt ? (
                         <>

@@ -11,6 +11,7 @@ import { openDatabase, type DatabaseHandle } from './db/client';
 import { runMigrations } from './db/migrate';
 import { ActivityLogRepository } from './db/repositories/settings';
 import { purgeAsset } from './features/assets/delete';
+import { findDuplicateGroups, mergeDuplicateGroup } from './features/assets/duplicates';
 import {
   createFolder,
   deleteFolder,
@@ -20,7 +21,15 @@ import {
 } from './features/assets/folders';
 import { importAssets } from './features/assets/import';
 import { relinkAsset } from './features/assets/relink';
+import { searchAssets } from './features/assets/search';
+import {
+  addTagToAsset,
+  listAssetTags,
+  listTags,
+  removeTagFromAsset,
+} from './features/assets/tags';
 import { getAssetById, listAssets, restoreAsset, softDeleteAsset } from './features/assets/trash';
+import { getAssetUsagesList } from './features/assets/usage';
 import { BrandService } from './features/brand/service';
 import { setLastCleanExit } from './features/projects/recovery';
 import { ProjectsService } from './features/projects/service';
@@ -281,6 +290,24 @@ app.whenReady().then(() => {
         deleteFolder(dbHandle!.db, input.id);
         return { deleted: true as const };
       },
+      'assets:search': (input) => searchAssets(dbHandle!.db, input),
+      'assets:addTag': (input) => addTagToAsset(dbHandle!.db, input.assetId, input.tagName),
+      'assets:removeTag': (input) => {
+        removeTagFromAsset(dbHandle!.db, input.assetId, input.tagId);
+        return { removed: true as const };
+      },
+      'assets:listTags': (input) => ({
+        tags: input.assetId
+          ? listAssetTags(dbHandle!.db, input.assetId)
+          : listTags(dbHandle!.db),
+      }),
+      'assets:duplicates': () => ({ groups: findDuplicateGroups(dbHandle!.db) }),
+      'assets:mergeDuplicates': (input) => ({
+        merged: mergeDuplicateGroup(dbHandle!.db, input.keepId, input.removeIds),
+      }),
+      'assets:usages': (input) => ({
+        usages: getAssetUsagesList(dbHandle!.db, input.assetId),
+      }),
       'jobs:list': () => ({ jobs: jobRunner.queue.list() }),
       'jobs:cancel': (input) => ({ cancelled: jobRunner.cancel(input.id) }),
     },

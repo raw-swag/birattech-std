@@ -1,13 +1,13 @@
 # Project State — Biratech Reel Studio
 
-Last updated: 2026-12-20 (end of Phase 2.3)
+Last updated: 2026-12-20 (end of Phase 2.4 — Phase 2 complete)
 
 ## Summary
 
 - **Product:** Biratech Reel Studio — local-first Windows desktop app (Electron/React/TypeScript) for AI-assisted Instagram Reel production, editing, rendering, publishing and analysis.
-- **Current phase:** none active. **Phase 2.3 complete** (Asset Library).
-- **Next command:** `Execute Phase 2.4` (= Phase 2.4 — Metadata, tagging, search and previews).
-- **Code written:** `asset_folders`, `asset_folder_items`, `asset_usages` tables (`src/main/db/schema/asset-folders.ts`, `drizzle/0004_tense_marvel_zombies.sql`), folder CRUD, safe purge (canonical workspace prefix check; referenced files never unlinked), relink with SHA-256 check (`src/main/features/assets/{folders,delete,relink}.ts`), and virtualized `AssetLibraryPage` (`@tanstack/react-virtual`).
+- **Current phase:** none active. **Phase 2.4 complete** (metadata, tagging, search and previews). **Phase 2 complete.**
+- **Next command:** `Execute Phase 3.0` (= Phase 3.0 — AI provider abstraction).
+- **Code written:** `tags` & `asset_tags` tables (`src/main/db/schema/tags.ts`, `drizzle/0005_first_nightmare.sql`), indexed search (`drizzle/0006_assets_fts.sql`, `src/main/features/assets/search.ts`), tagging (`tags.ts`), duplicate merge (`duplicates.ts`), usage tracking (`usage.ts`), and `Filters` / `TagEditor` / `DuplicatesPanel` UI.
 
 ## Completed phases
 

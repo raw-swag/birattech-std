@@ -1,13 +1,13 @@
 # Project State — Biratech Reel Studio
 
-Last updated: 2026-12-20 (end of Phase 5.0)
+Last updated: 2026-12-20 (end of Phase 5.1)
 
 ## Summary
 
 - **Product:** Biratech Reel Studio — local-first Windows desktop app (Electron/React/TypeScript) for AI-assisted Instagram Reel production, editing, rendering, publishing and analysis.
-- **Current phase:** none active. **Phase 5.0 complete** (template system with 10 built-in templates and brand-token slot application).
-- **Next command:** `Execute Phase 5.1` (= Phase 5.1 — Motion presets & effects).
-- **Code written:** `TemplateSchema` (`src/shared/schemas/template.ts`), `applyTemplateToProject` (`src/shared/timeline/template/apply.ts`), `BUILTIN_TEMPLATES` (`src/shared/timeline/template/builtins.ts`), `TemplateBrowser.tsx`, and unit tests in `tests/unit/template-apply.test.ts`.
+- **Current phase:** none active. **Phase 5.1 complete** (text animation presets and capability registry).
+- **Next command:** `Execute Phase 5.2` (= Phase 5.2 — Auto-captions & subtitles).
+- **Code written:** `AnimationCapabilities` (`src/shared/timeline/animation/capabilities.ts`), `ANIMATION_PRESETS` / `applyAnimationPreset` (`src/shared/timeline/animation/presets.ts`), `AnimationProps.tsx`, and unit tests in `tests/unit/animation-presets.test.ts`.
 
 ## Completed phases
 

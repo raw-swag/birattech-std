@@ -38,3 +38,13 @@ export const aiGenerations = sqliteTable('ai_generations', {
   parentGenerationId: text('parent_generation_id'),
   createdAt: integer('created_at').notNull(),
 });
+
+export const promptTemplates = sqliteTable('prompt_templates', {
+  id: text('id').primaryKey(),
+  key: text('key').notNull(),
+  version: integer('version').notNull().default(1),
+  kind: text('kind').notNull(),
+  body: text('body').notNull(),
+  active: integer('active', { mode: 'boolean' }).notNull().default(true),
+  createdAt: integer('created_at').notNull(),
+});

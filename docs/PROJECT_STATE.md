@@ -1,13 +1,13 @@
 # Project State — Biratech Reel Studio
 
-Last updated: 2026-12-20 (end of Phase 3.1)
+Last updated: 2026-12-20 (end of Phase 3.2)
 
 ## Summary
 
 - **Product:** Biratech Reel Studio — local-first Windows desktop app (Electron/React/TypeScript) for AI-assisted Instagram Reel production, editing, rendering, publishing and analysis.
-- **Current phase:** none active. **Phase 3.1 complete** (local LLM integration: Ollama / llama.cpp).
-- **Next command:** `Execute Phase 3.2` (= Phase 3.2 — Brand-aware content strategist).
-- **Code written:** `OllamaAdapter` (`src/main/ai/adapters/ollama.ts`), `OpenAiCompatibleAdapter` (`src/main/ai/adapters/openaiCompatible.ts`), `ai:listModels` & `ai:testGeneration` IPC, `AiProvidersPanel` test generation UX, and `docs/LOCAL_AI_SETUP.md`.
+- **Current phase:** none active. **Phase 3.2 complete** (brand-aware content strategist).
+- **Next command:** `Execute Phase 3.3` (= Phase 3.3 — Idea generation and scoring).
+- **Code written:** `prompt_templates` table (`src/main/db/schema/ai.ts`, `drizzle/0007_tense_misty_knight.sql`), `IdeaDraftSchema` (`src/main/features/strategy/schemas.ts`), `findUnverifiedClaims` grounding guard (`guard.ts`), prompt builders (`prompts.ts`), and `StrategistService` (`service.ts`).
 
 ## Completed phases
 

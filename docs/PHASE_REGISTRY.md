@@ -84,7 +84,7 @@ Phase 0 is complete. Phase 1 begins with `Execute Phase 1` (= Phase 1.0).
 |---|---|---|---|---|
 | 5.0 | Template system | 4.9 | complete | `phases/PHASE_05_00.md` |
 | 5.1 | Text animation system | 5.0, 4.6 | complete | `phases/PHASE_05_01.md` |
-| 5.2 | Subtitle engine | 4.6 | pending | `phases/PHASE_05_02.md` |
+| 5.2 | Subtitle engine | 4.6 | complete | `phases/PHASE_05_02.md` |
 | 5.3 | Local speech transcription (whisper.cpp) | 5.2, 2.2 | pending | `phases/PHASE_05_03.md` |
 | 5.4 | Voiceover and TTS integration | 5.3 | pending | `phases/PHASE_05_04.md` |
 | 5.5 | Optional ComfyUI image-generation integration | 5.0, 3.0 | pending | `phases/PHASE_05_05.md` |

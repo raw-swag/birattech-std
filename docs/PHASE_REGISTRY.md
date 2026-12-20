@@ -72,7 +72,7 @@ Phase 0 is complete. Phase 1 begins with `Execute Phase 1` (= Phase 1.0).
 | 4.2 | Media track and clip model in the UI | 4.1, 3.5 | complete | `phases/PHASE_04_02.md` |
 | 4.3 | Drag-and-drop editing | 4.2 | complete | `phases/PHASE_04_03.md` |
 | 4.4 | Trim and split | 4.3 | complete | `phases/PHASE_04_04.md` |
-| 4.5 | Multi-track editing | 4.4 | pending | `phases/PHASE_04_05.md` |
+| 4.5 | Multi-track editing | 4.4 | complete | `phases/PHASE_04_05.md` |
 | 4.6 | Text and overlays, properties panel | 4.5, 2.1 | pending | `phases/PHASE_04_06.md` |
 | 4.7 | Audio editing | 4.5 | pending | `phases/PHASE_04_07.md` |
 | 4.8 | Undo, redo and autosave | 4.6, 4.7 | pending | `phases/PHASE_04_08.md` |

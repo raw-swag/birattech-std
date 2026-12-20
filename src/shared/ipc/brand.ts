@@ -7,6 +7,14 @@ import {
   BrandServiceItemSchema,
   ContentPillarSchema,
 } from '../schemas/brand';
+import {
+  BrandColorSchema,
+  BrandFontSchema,
+  BrandTokensSchema,
+  COLOR_ROLES,
+  FONT_ROLES,
+  HexColorSchema,
+} from '../schemas/brand-tokens';
 import { defineChannel } from './define';
 
 export const BRAND_CHANNELS = {
@@ -83,5 +91,67 @@ export const BRAND_CHANNELS = {
       includedFactIds: z.array(z.string()),
       omitted: z.number().int(),
     }),
+  }),
+  'brand:getTokens': defineChannel({
+    name: 'brand:getTokens',
+    request: z.object({}),
+    response: z.object({
+      tokens: BrandTokensSchema,
+      colors: z.array(BrandColorSchema),
+      fonts: z.array(BrandFontSchema),
+    }),
+  }),
+  'brand:upsertColor': defineChannel({
+    name: 'brand:upsertColor',
+    request: z.object({
+      id: z.string().optional(),
+      name: z.string().trim().min(1).max(60),
+      hex: HexColorSchema,
+      role: z.enum(COLOR_ROLES),
+      sort: z.number().int().default(0),
+    }),
+    response: BrandColorSchema,
+  }),
+  'brand:deleteColor': defineChannel({
+    name: 'brand:deleteColor',
+    request: z.object({ id: z.string().min(1) }),
+    response: z.object({ deleted: z.literal(true) }),
+  }),
+  'brand:upsertFont': defineChannel({
+    name: 'brand:upsertFont',
+    request: z.object({
+      id: z.string().optional(),
+      role: z.enum(FONT_ROLES),
+      family: z.string().trim().min(1).max(120),
+      assetId: z.string().nullable().default(null),
+    }),
+    response: BrandFontSchema,
+  }),
+  'brand:deleteFont': defineChannel({
+    name: 'brand:deleteFont',
+    request: z.object({ id: z.string().min(1) }),
+    response: z.object({ deleted: z.literal(true) }),
+  }),
+  'brand:importLogo': defineChannel({
+    name: 'brand:importLogo',
+    request: z.object({
+      fileName: z.string().min(1),
+      base64Data: z.string().min(1),
+    }),
+    response: z.object({
+      assetId: z.string(),
+      storedPath: z.string(),
+    }),
+  }),
+  'brand:importFont': defineChannel({
+    name: 'brand:importFont',
+    request: z.object({
+      role: z.enum(FONT_ROLES),
+      family: z.string().trim().min(1).max(120),
+      fileName: z.string().min(1),
+      base64Data: z.string().min(1),
+      licenseNote: z.string().trim().min(1).max(300),
+    }),
+    response: BrandFontSchema,
   }),
 } as const;

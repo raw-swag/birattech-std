@@ -1,13 +1,13 @@
 # Project State — Biratech Reel Studio
 
-Last updated: 2026-12-20 (end of Phase 2.0)
+Last updated: 2026-12-20 (end of Phase 2.1)
 
 ## Summary
 
 - **Product:** Biratech Reel Studio — local-first Windows desktop app (Electron/React/TypeScript) for AI-assisted Instagram Reel production, editing, rendering, publishing and analysis.
-- **Current phase:** none active. **Phase 2.0 complete** (Biratech workspace and Brand Studio).
-- **Next command:** `Execute Phase 2.1` (= Phase 2.1 — Brand configuration and design tokens).
-- **Code written:** Brand Studio schemas & IPC (`src/shared/schemas/brand.ts`, `src/shared/ipc/brand.ts`), `brand_*` SQLite tables (`src/main/db/schema/brand.ts`, `drizzle/0002_curly_tiger_shark.sql`), `BrandRepository` & `BrandService` (`src/main/features/brand/*`), `buildBrandContext` (approved-facts-only), and `BrandStudioPage` (`/brand`).
+- **Current phase:** none active. **Phase 2.1 complete** (brand configuration and design tokens).
+- **Next command:** `Execute Phase 2.2` (= Phase 2.2 — Local media storage).
+- **Code written:** `BrandTokens` schema & WCAG contrast/hex utilities (`src/shared/schemas/brand-tokens.ts`), minimal `assets` + `brand_colors` + `brand_fonts` tables (`src/main/db/schema/assets.ts`, `brand.ts`, `drizzle/0003_moaning_expediter.sql`), font/logo header validators (`src/main/features/fonts/validate.ts`, `brand/logo.ts`), `buildBrandTokens` (`src/main/features/brand/tokens.ts`), and `BrandTokensPanel` (Colors, Typography, 9:16 Reel Preview).
 
 ## Completed phases
 
@@ -22,6 +22,7 @@ Last updated: 2026-12-20 (end of Phase 2.0)
 | 1.5 | Project v1 schema, atomic project.json saves, rolling autosave snapshots, dirty-exit & corrupt-file recovery, ProjectsPage UI | 2026-12-20 |
 | 1.6 | Typed settings service, FFmpeg/FFprobe detection, 3-step onboarding wizard, real-data DashboardPage, SettingsPage | 2026-12-20 |
 | 2.0 | Brand Studio (profile, voice, services, pillars, approved facts, prohibitions), `buildBrandContext`, seeded with "Biratech" name only | 2026-12-20 |
+| 2.1 | Brand colors/fonts/logo, WCAG contrast checker, font/image header validation, `BrandTokens`, 9:16 preview | 2026-12-20 |
 
 ## Active / blocked
 

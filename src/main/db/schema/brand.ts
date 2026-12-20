@@ -58,3 +58,24 @@ export const brandFacts = sqliteTable('brand_facts', {
   approvedAt: integer('approved_at'),
   category: text('category').notNull().default('general'),
 });
+
+export const brandColors = sqliteTable('brand_colors', {
+  id: text('id').primaryKey(),
+  brandId: text('brand_id')
+    .notNull()
+    .references(() => brandProfile.id, { onDelete: 'cascade' }),
+  name: text('name').notNull(),
+  hex: text('hex').notNull(),
+  role: text('role').notNull(),
+  sort: integer('sort').notNull().default(0),
+});
+
+export const brandFonts = sqliteTable('brand_fonts', {
+  id: text('id').primaryKey(),
+  brandId: text('brand_id')
+    .notNull()
+    .references(() => brandProfile.id, { onDelete: 'cascade' }),
+  role: text('role').notNull(),
+  family: text('family').notNull(),
+  assetId: text('asset_id'),
+});

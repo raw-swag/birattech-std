@@ -14,6 +14,7 @@ import {
   useToast,
 } from '../../design-system';
 import { api } from '../../lib/api';
+import { BrandTokensPanel } from './BrandTokensPanel';
 
 export function BrandStudioPage() {
   const queryClient = useQueryClient();
@@ -209,6 +210,11 @@ export function BrandStudioPage() {
                 </div>
               </Panel>
             ),
+          },
+          {
+            id: 'tokens',
+            label: 'Design & Tokens',
+            content: <BrandTokensPanel />,
           },
           {
             id: 'services',

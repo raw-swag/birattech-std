@@ -22,6 +22,13 @@
       "when": 1797755026882,
       "tag": "0002_curly_tiger_shark",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1797755278143,
+      "tag": "0003_moaning_expediter",
+      "breakpoints": true
     }
   ]
 }

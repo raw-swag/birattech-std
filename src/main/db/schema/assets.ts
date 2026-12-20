@@ -1,0 +1,25 @@
+import { integer, real, sqliteTable, text } from 'drizzle-orm/sqlite-core';
+
+export const assets = sqliteTable('assets', {
+  id: text('id').primaryKey(),
+  kind: text('kind').notNull(),
+  displayName: text('display_name').notNull(),
+  storedPath: text('stored_path').notNull(),
+  originalPath: text('original_path'),
+  storageMode: text('storage_mode').notNull().default('copied'),
+  mime: text('mime').notNull(),
+  sizeBytes: integer('size_bytes').notNull(),
+  sha256: text('sha256').notNull(),
+  width: integer('width'),
+  height: integer('height'),
+  durationMs: integer('duration_ms'),
+  fps: real('fps'),
+  codec: text('codec'),
+  hasAudio: integer('has_audio', { mode: 'boolean' }),
+  meta: text('meta', { mode: 'json' }).notNull(),
+  source: text('source').notNull().default('imported'),
+  sourceRef: text('source_ref'),
+  licenseNote: text('license_note'),
+  createdAt: integer('created_at').notNull(),
+  deletedAt: integer('deleted_at'),
+});

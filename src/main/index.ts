@@ -111,7 +111,7 @@ app.whenReady().then(() => {
   const projectsService = new ProjectsService(dbHandle.db, appPaths.workspaceDir);
   const settingsService = new SettingsService(dbHandle.db, appPaths.workspaceDir);
   const activityRepo = new ActivityLogRepository(dbHandle.db);
-  const brandService = new BrandService(dbHandle.db);
+  const brandService = new BrandService(dbHandle.db, appPaths.workspaceDir);
 
   registerIpcHandlers(
     {
@@ -197,6 +197,26 @@ app.whenReady().then(() => {
         return { deleted: true as const };
       },
       'brand:buildContext': (input) => brandService.buildContext(input.maxChars),
+      'brand:getTokens': () => brandService.getTokens(),
+      'brand:upsertColor': (input) => brandService.repo.upsertColor(input),
+      'brand:deleteColor': (input) => {
+        brandService.repo.deleteColor(input.id);
+        return { deleted: true as const };
+      },
+      'brand:upsertFont': (input) => brandService.repo.upsertFont(input),
+      'brand:deleteFont': (input) => {
+        brandService.repo.deleteFont(input.id);
+        return { deleted: true as const };
+      },
+      'brand:importLogo': (input) => brandService.importLogo(input.fileName, input.base64Data),
+      'brand:importFont': (input) =>
+        brandService.importFont(
+          input.role,
+          input.family,
+          input.fileName,
+          input.base64Data,
+          input.licenseNote,
+        ),
     },
     devServerUrl,
   );

@@ -1,4 +1,5 @@
 import { createId } from '@shared/ids';
+import type { BrandColor, BrandFont, ColorRole, FontRole } from '@shared/schemas/brand-tokens';
 import type {
   BrandFact,
   BrandFull,
@@ -287,5 +288,91 @@ export class BrandRepository {
 
   deleteFact(id: string): void {
     this.db.prepare('DELETE FROM brand_facts WHERE id = ?').run(id);
+  }
+
+  listColors(): BrandColor[] {
+    this.ensureSeeded();
+    return (
+      this.db
+        .prepare('SELECT * FROM brand_colors WHERE brand_id = ? ORDER BY sort ASC, name ASC')
+        .all(DEFAULT_BRAND_ID) as Array<Record<string, unknown>>
+    ).map((r) => ({
+      id: String(r['id']),
+      brandId: String(r['brand_id']),
+      name: String(r['name']),
+      hex: String(r['hex']),
+      role: String(r['role']) as ColorRole,
+      sort: Number(r['sort'] ?? 0),
+    }));
+  }
+
+  upsertColor(input: {
+    id?: string | undefined;
+    name: string;
+    hex: string;
+    role: ColorRole;
+    sort: number;
+  }): BrandColor {
+    this.ensureSeeded();
+    const id = input.id ?? createId();
+    this.db
+      .prepare(
+        `INSERT INTO brand_colors (id, brand_id, name, hex, role, sort) VALUES (?, ?, ?, ?, ?, ?)
+         ON CONFLICT(id) DO UPDATE SET name = excluded.name, hex = excluded.hex, role = excluded.role, sort = excluded.sort`,
+      )
+      .run(id, DEFAULT_BRAND_ID, input.name, input.hex, input.role, input.sort);
+    return { id, brandId: DEFAULT_BRAND_ID, name: input.name, hex: input.hex, role: input.role, sort: input.sort };
+  }
+
+  deleteColor(id: string): void {
+    this.db.prepare('DELETE FROM brand_colors WHERE id = ?').run(id);
+  }
+
+  listFonts(): BrandFont[] {
+    this.ensureSeeded();
+    return (
+      this.db
+        .prepare('SELECT * FROM brand_fonts WHERE brand_id = ? ORDER BY role ASC')
+        .all(DEFAULT_BRAND_ID) as Array<Record<string, unknown>>
+    ).map((r) => ({
+      id: String(r['id']),
+      brandId: String(r['brand_id']),
+      role: String(r['role']) as FontRole,
+      family: String(r['family']),
+      assetId: r['asset_id'] === null || r['asset_id'] === undefined ? null : String(r['asset_id']),
+    }));
+  }
+
+  upsertFont(input: {
+    id?: string | undefined;
+    role: FontRole;
+    family: string;
+    assetId: string | null;
+  }): BrandFont {
+    this.ensureSeeded();
+    const id = input.id ?? createId();
+    this.db
+      .prepare(
+        `INSERT INTO brand_fonts (id, brand_id, role, family, asset_id) VALUES (?, ?, ?, ?, ?)
+         ON CONFLICT(id) DO UPDATE SET role = excluded.role, family = excluded.family, asset_id = excluded.asset_id`,
+      )
+      .run(id, DEFAULT_BRAND_ID, input.role, input.family, input.assetId);
+    return { id, brandId: DEFAULT_BRAND_ID, role: input.role, family: input.family, assetId: input.assetId };
+  }
+
+  deleteFont(id: string): void {
+    this.db.prepare('DELETE FROM brand_fonts WHERE id = ?').run(id);
+  }
+
+  getLogo(): { assetId: string; path: string } | undefined {
+    const row = this.db
+      .prepare(
+        `SELECT a.id, a.stored_path FROM brand_profile bp
+         JOIN assets a ON a.id = bp.logo_asset_id
+         WHERE bp.id = ?`,
+      )
+      .get(DEFAULT_BRAND_ID) as { id: string; stored_path: string } | undefined;
+    if (!row) return undefined;
+    return { assetId: row.id, path: row.stored_path };
   }
 }

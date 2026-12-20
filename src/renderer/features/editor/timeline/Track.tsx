@@ -23,6 +23,7 @@ export function TrackRow({
         {track.clips.map((clip) => (
           <ClipView
             key={clip.id}
+            trackId={track.id}
             clip={clip}
             pxPerFrame={pxPerFrame}
             selected={selectedClipIds.includes(clip.id)}

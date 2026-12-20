@@ -1,13 +1,13 @@
 # Project State — Biratech Reel Studio
 
-Last updated: 2026-12-20 (end of Phase 4.2)
+Last updated: 2026-12-20 (end of Phase 4.3)
 
 ## Summary
 
 - **Product:** Biratech Reel Studio — local-first Windows desktop app (Electron/React/TypeScript) for AI-assisted Instagram Reel production, editing, rendering, publishing and analysis.
-- **Current phase:** none active. **Phase 4.2 complete** (media track and clip model in the UI).
-- **Next command:** `Execute Phase 4.3` (= Phase 4.3 — Drag-and-drop editing).
-- **Code written:** `projectFromSeed` (`src/main/features/projects/seed.ts`), coordinate/zoom math (`src/renderer/features/editor/engine/projectAdapter.ts`), `useEditorStore` with `dispatchOp`/history/zoom/selection, and `Timeline`/`Ruler`/`TrackRow`/`ClipView`/`Playhead` components.
+- **Current phase:** none active. **Phase 4.3 complete** (drag-and-drop editing).
+- **Next command:** `Execute Phase 4.4` (= Phase 4.4 — Trim and split).
+- **Code written:** `findSnapTarget` (`src/renderer/features/editor/interactions/snap.ts`), `computeClipDrop` (`dragClip.ts`), `computeTransformDrag` (`canvasHandles.ts`), and pointer-capture drag with coalesced undo in `ClipView.tsx`.
 
 ## Completed phases
 

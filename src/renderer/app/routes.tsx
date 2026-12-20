@@ -5,6 +5,7 @@ import { DashboardPage } from '../features/dashboard/DashboardPage';
 import { DiagnosticsPage } from '../features/diagnostics/DiagnosticsPage';
 import { OnboardingWizard } from '../features/onboarding/OnboardingWizard';
 import { ProjectsPage } from '../features/projects/ProjectsPage';
+import { ScriptStudioPage } from '../features/scripts/ScriptStudioPage';
 import { SettingsPage } from '../features/settings/SettingsPage';
 import { StrategyPage } from '../features/strategy/StrategyPage';
 import { DesignSystemPage } from './DesignSystemPage';
@@ -18,16 +19,7 @@ export function AppRoutes() {
         <Route index element={<DashboardPage />} />
         <Route path="brand" element={<BrandStudioPage />} />
         <Route path="strategy" element={<StrategyPage />} />
-        <Route
-          path="scripts"
-          element={
-            <NotImplemented
-              title="Script Studio"
-              description="Structured scene-by-scene scripts, hooks, and captions"
-              phase="Phase 3.4"
-            />
-          }
-        />
+        <Route path="scripts" element={<ScriptStudioPage />} />
         <Route
           path="creative"
           element={

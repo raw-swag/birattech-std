@@ -38,6 +38,7 @@ import { getAssetUsagesList } from './features/assets/usage';
 import { BrandService } from './features/brand/service';
 import { setLastCleanExit } from './features/projects/recovery';
 import { ProjectsService } from './features/projects/service';
+import { ScriptsRepository } from './features/scripts/repository';
 import { SettingsService } from './features/settings/service';
 import { IdeasRepository } from './features/strategy/ideas';
 import { StrategistService } from './features/strategy/service';
@@ -143,6 +144,7 @@ app.whenReady().then(() => {
   const aiRegistry = new AiProviderRegistry(dbHandle.db);
   const ideasRepo = new IdeasRepository(dbHandle.db);
   const strategistService = new StrategistService(dbHandle.db);
+  const scriptsRepo = new ScriptsRepository(dbHandle.db);
   const jobRunner = new JobRunner(dbHandle.db, 2, (ev) => {
     emitToRenderer(mainWindow, 'jobs:progress', ev);
   });
@@ -418,6 +420,15 @@ app.whenReady().then(() => {
       },
       'strategy:updateIdeaStatus': (input) =>
         ideasRepo.updateStatus(input.id, input.status, input.rejectReason),
+      'scripts:list': () => ({ scripts: scriptsRepo.list() }),
+      'scripts:get': (input) => {
+        const res = scriptsRepo.get(input.id);
+        if (!res) throw new Error(`Script "${input.id}" not found`);
+        return res;
+      },
+      'scripts:create': (input) => scriptsRepo.create(input.title, input.content, input.ideaId),
+      'scripts:saveVersion': (input) => scriptsRepo.saveNewVersion(input.scriptId, input.content),
+      'scripts:lockVersion': (input) => scriptsRepo.lockVersion(input.versionId),
     },
     devServerUrl,
   );

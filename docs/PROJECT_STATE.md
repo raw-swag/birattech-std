@@ -1,13 +1,13 @@
 # Project State — Biratech Reel Studio
 
-Last updated: 2026-12-20 (end of Phase 3.3)
+Last updated: 2026-12-20 (end of Phase 3.4)
 
 ## Summary
 
 - **Product:** Biratech Reel Studio — local-first Windows desktop app (Electron/React/TypeScript) for AI-assisted Instagram Reel production, editing, rendering, publishing and analysis.
-- **Current phase:** none active. **Phase 3.3 complete** (idea generation and scoring).
-- **Next command:** `Execute Phase 3.4` (= Phase 3.4 — Script generation (Script Studio)).
-- **Code written:** `ideas` & `content_calendar_plans` tables (`src/main/db/schema/ideas.ts`, `drizzle/0008_shiny_lionheart.sql`), `scoreIdea` (`src/main/features/strategy/scoring.ts`), `IdeasRepository` (`ideas.ts`), `createCalendarDraft` (`calendarPlan.ts`), `strategy:*` IPC (`src/shared/ipc/strategy.ts`), and `StrategyPage` (`/strategy`).
+- **Current phase:** none active. **Phase 3.4 complete** (Script generation — Script Studio).
+- **Next command:** `Execute Phase 3.5` (= Phase 3.5 — Storyboard generation).
+- **Code written:** `ScriptSceneSchema` & `validateScriptTiming` (`src/shared/schemas/script.ts`), `scripts` & `script_versions` tables (`src/main/db/schema/scripts.ts`, `drizzle/0009_colorful_jackal.sql`), `ScriptsRepository` & `ScriptsService` (`src/main/features/scripts/*`), `scripts:*` IPC (`src/shared/ipc/scripts.ts`), and `ScriptStudioPage` (`/scripts`).
 
 ## Completed phases
 

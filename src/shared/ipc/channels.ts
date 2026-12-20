@@ -6,6 +6,7 @@ import { BRAND_CHANNELS } from './brand';
 import { LOG_CHANNELS } from './logs';
 import { PROJECT_CHANNELS } from './projects';
 import { SETTINGS_CHANNELS, SETTINGS_EVENTS } from './settings';
+import { STRATEGY_CHANNELS } from './strategy';
 
 export const IPC_CHANNELS = {
   ...LOG_CHANNELS,
@@ -14,6 +15,7 @@ export const IPC_CHANNELS = {
   ...BRAND_CHANNELS,
   ...ASSET_CHANNELS,
   ...AI_CHANNELS,
+  ...STRATEGY_CHANNELS,
   'app:ping': defineChannel({
     name: 'app:ping',
     request: z.object({

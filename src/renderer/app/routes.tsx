@@ -6,6 +6,7 @@ import { DiagnosticsPage } from '../features/diagnostics/DiagnosticsPage';
 import { OnboardingWizard } from '../features/onboarding/OnboardingWizard';
 import { ProjectsPage } from '../features/projects/ProjectsPage';
 import { SettingsPage } from '../features/settings/SettingsPage';
+import { StrategyPage } from '../features/strategy/StrategyPage';
 import { DesignSystemPage } from './DesignSystemPage';
 import { NotImplemented } from './NotImplemented';
 import { Shell } from './Shell';
@@ -16,16 +17,7 @@ export function AppRoutes() {
       <Route element={<Shell />}>
         <Route index element={<DashboardPage />} />
         <Route path="brand" element={<BrandStudioPage />} />
-        <Route
-          path="strategy"
-          element={
-            <NotImplemented
-              title="AI Content Strategist"
-              description="Brand-aware reel idea generation and priority scoring"
-              phase="Phase 3.3"
-            />
-          }
-        />
+        <Route path="strategy" element={<StrategyPage />} />
         <Route
           path="scripts"
           element={

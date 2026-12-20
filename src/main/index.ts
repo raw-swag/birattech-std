@@ -39,6 +39,8 @@ import { BrandService } from './features/brand/service';
 import { setLastCleanExit } from './features/projects/recovery';
 import { ProjectsService } from './features/projects/service';
 import { SettingsService } from './features/settings/service';
+import { IdeasRepository } from './features/strategy/ideas';
+import { StrategistService } from './features/strategy/service';
 import { detectTool } from './features/tools/detect';
 import { emitToRenderer, registerIpcHandlers } from './ipc/register';
 
@@ -139,6 +141,8 @@ app.whenReady().then(() => {
   const activityRepo = new ActivityLogRepository(dbHandle.db);
   const brandService = new BrandService(dbHandle.db, appPaths.workspaceDir);
   const aiRegistry = new AiProviderRegistry(dbHandle.db);
+  const ideasRepo = new IdeasRepository(dbHandle.db);
+  const strategistService = new StrategistService(dbHandle.db);
   const jobRunner = new JobRunner(dbHandle.db, 2, (ev) => {
     emitToRenderer(mainWindow, 'jobs:progress', ev);
   });
@@ -384,6 +388,36 @@ app.whenReady().then(() => {
           ...(res.errorCode ? { error: res.errorCode } : {}),
         };
       },
+      'strategy:listIdeas': (input) => ({
+        ideas: ideasRepo.list(input.status),
+      }),
+      'strategy:generateIdeas': async (input) => {
+        const provider = aiRegistry.listProviders().find((p) => p.id === input.providerId);
+        if (!provider) throw new Error('AI provider not found');
+        const endpoint = String(provider.config['endpoint'] ?? '');
+        const llm: LlmProvider =
+          provider.adapter === 'llamacpp'
+            ? new OpenAiCompatibleAdapter(provider.id, endpoint || 'http://localhost:8080')
+            : new OllamaAdapter(provider.id, endpoint || 'http://localhost:11434');
+
+        const rejected = ideasRepo.getRecentRejectedReasons(5);
+        const constraints =
+          rejected.length > 0 ? `Avoid repeating rejected ideas: ${rejected.join('; ')}` : undefined;
+
+        const { ideas, generationId } = await strategistService.plan(
+          llm,
+          input.model,
+          brandService.getFull(),
+          {
+            goal: input.goal,
+            count: input.count,
+            ...(constraints ? { constraints } : {}),
+          },
+        );
+        return { ideas: ideasRepo.createFromDrafts(ideas, generationId) };
+      },
+      'strategy:updateIdeaStatus': (input) =>
+        ideasRepo.updateStatus(input.id, input.status, input.rejectReason),
     },
     devServerUrl,
   );

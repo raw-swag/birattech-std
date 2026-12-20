@@ -1,5 +1,6 @@
 import { Route, Routes } from 'react-router';
 import { DiagnosticsPage } from '../features/diagnostics/DiagnosticsPage';
+import { ProjectsPage } from '../features/projects/ProjectsPage';
 import { DesignSystemPage } from './DesignSystemPage';
 import { NotImplemented } from './NotImplemented';
 import { Shell } from './Shell';
@@ -148,6 +149,7 @@ export function AppRoutes() {
             />
           }
         />
+        <Route path="projects" element={<ProjectsPage />} />
         <Route path="diagnostics" element={<DiagnosticsPage />} />
         {import.meta.env.DEV && <Route path="design-system" element={<DesignSystemPage />} />}
         <Route

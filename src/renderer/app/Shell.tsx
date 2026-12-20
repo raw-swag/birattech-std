@@ -122,6 +122,12 @@ export function Shell() {
           </span>
           <div className="flex items-center gap-4">
             <NavLink
+              to="/projects"
+              className="text-xs font-medium text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:underline"
+            >
+              Projects
+            </NavLink>
+            <NavLink
               to="/diagnostics"
               className="text-xs font-medium text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:underline"
             >

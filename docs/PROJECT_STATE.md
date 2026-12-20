@@ -1,13 +1,13 @@
 # Project State — Biratech Reel Studio
 
-Last updated: 2026-12-20 (end of Phase 1.4)
+Last updated: 2026-12-20 (end of Phase 1.5)
 
 ## Summary
 
 - **Product:** Biratech Reel Studio — local-first Windows desktop app (Electron/React/TypeScript) for AI-assisted Instagram Reel production, editing, rendering, publishing and analysis.
-- **Current phase:** none active. **Phase 1.4 complete** (SQLite setup and migrations).
-- **Next command:** `Execute Phase 1.5` (= Phase 1.5 — Local project persistence and recovery).
-- **Code written:** `node:sqlite` DB client (`src/main/db/client.ts`), Drizzle schema + SQL migration (`src/main/db/schema/core.ts`, `drizzle/0000_thankful_satana.sql`), pre-migration backup & migrator (`src/main/db/migrate.ts`), `SettingsRepository` & `ActivityLogRepository` (`src/main/db/repositories/settings.ts`), `SecretsService` (`src/main/core/secrets.ts`), and startup DB wiring (`src/main/index.ts`).
+- **Current phase:** none active. **Phase 1.5 complete** (local project persistence and recovery).
+- **Next command:** `Execute Phase 1.6` (= Phase 1.6 — Application settings and initial onboarding).
+- **Code written:** project v1 Zod schema & migrations (`src/shared/schemas/project.ts`, `project-migrations.ts`), `projects` & `project_snapshots` tables (`src/main/db/schema/projects.ts`, `drizzle/0001_noisy_celestials.sql`), atomic JSON writes & snapshot rotation (`src/main/features/projects/files.ts`, `repository.ts`, `recovery.ts`, `service.ts`), `projects:*` IPC (`src/shared/ipc/projects.ts`), dirty-exit tracking, and `ProjectsPage` (`/projects`).
 
 ## Completed phases
 
@@ -19,6 +19,7 @@ Last updated: 2026-12-20 (end of Phase 1.4)
 | 1.2 | Light theme design tokens, accessible UI primitives, shortcut registry, collapsible Shell, 14 honest routes, ErrorBoundary | 2026-12-20 |
 | 1.3 | Rotating JSON-lines logger with redaction, paths/config services, logs IPC, global error handlers, Zustand appStore, DiagnosticsPage | 2026-12-20 |
 | 1.4 | `node:sqlite` client (WAL/FK/quick_check), Drizzle core schema + SQL migration, pre-migration backups, Settings/ActivityLog repos, safeStorage SecretsService | 2026-12-20 |
+| 1.5 | Project v1 schema, atomic project.json saves, rolling autosave snapshots, dirty-exit & corrupt-file recovery, ProjectsPage UI | 2026-12-20 |
 
 ## Active / blocked
 

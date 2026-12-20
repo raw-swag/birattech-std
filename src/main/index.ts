@@ -8,6 +8,8 @@ import { AppLogger } from './core/logger';
 import { ensureAppDirectories, resolveAppPaths } from './core/paths';
 import { openDatabase, type DatabaseHandle } from './db/client';
 import { runMigrations } from './db/migrate';
+import { setLastCleanExit } from './features/projects/recovery';
+import { ProjectsService } from './features/projects/service';
 import { emitToRenderer, registerIpcHandlers } from './ipc/register';
 
 protocol.registerSchemesAsPrivileged([
@@ -87,6 +89,7 @@ app.whenReady().then(() => {
       migrationsFolder,
     });
     logger.info('db', 'Database initialized and migrated', { dbPath, backupPath });
+    setLastCleanExit(dbHandle.db, false);
   } catch (error) {
     logger.fatal('db', 'Database initialization or migration failed', error);
     dialog.showErrorBox(
@@ -100,6 +103,8 @@ app.whenReady().then(() => {
   registerMediaProtocol();
   applySecurityHeaders(session.defaultSession, devServerUrl);
   setupPermissionDenyAll(session.defaultSession);
+
+  const projectsService = new ProjectsService(dbHandle.db, appPaths.workspaceDir);
 
   registerIpcHandlers(
     {
@@ -127,6 +132,19 @@ app.whenReady().then(() => {
         logger.log(input.level, `renderer:${input.scope}`, input.message, input.data);
         return { written: true as const };
       },
+      'projects:list': (input) => ({ projects: projectsService.list(input) }),
+      'projects:create': (input) => ({ project: projectsService.create(input.name) }),
+      'projects:rename': (input) => ({ project: projectsService.rename(input.id, input.name) }),
+      'projects:duplicate': (input) => ({ project: projectsService.duplicate(input.id) }),
+      'projects:archive': (input) => ({ project: projectsService.archive(input.id) }),
+      'projects:trash': (input) => {
+        projectsService.trash(input.id);
+        return { trashed: true as const };
+      },
+      'projects:restore': (input) => ({ project: projectsService.restore(input.id) }),
+      'projects:open': (input) => projectsService.open(input.id),
+      'projects:recoveryScan': () => projectsService.recoveryScan(),
+      'projects:recover': (input) => projectsService.recover(input.projectId),
     },
     devServerUrl,
   );
@@ -149,8 +167,11 @@ app.whenReady().then(() => {
 app.on('before-quit', () => {
   logger.info('shutdown', 'Application shutting down');
   emitToRenderer(mainWindow, 'app:status', { status: 'shutting-down' });
-  dbHandle?.close();
-  dbHandle = null;
+  if (dbHandle) {
+    setLastCleanExit(dbHandle.db, true);
+    dbHandle.close();
+    dbHandle = null;
+  }
 });
 
 app.on('window-all-closed', () => {

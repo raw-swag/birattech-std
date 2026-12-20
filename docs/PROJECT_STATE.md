@@ -1,13 +1,13 @@
 # Project State — Biratech Reel Studio
 
-Last updated: 2026-12-20 (end of Phase 1.5)
+Last updated: 2026-12-20 (end of Phase 1.6 — Phase 1 complete)
 
 ## Summary
 
 - **Product:** Biratech Reel Studio — local-first Windows desktop app (Electron/React/TypeScript) for AI-assisted Instagram Reel production, editing, rendering, publishing and analysis.
-- **Current phase:** none active. **Phase 1.5 complete** (local project persistence and recovery).
-- **Next command:** `Execute Phase 1.6` (= Phase 1.6 — Application settings and initial onboarding).
-- **Code written:** project v1 Zod schema & migrations (`src/shared/schemas/project.ts`, `project-migrations.ts`), `projects` & `project_snapshots` tables (`src/main/db/schema/projects.ts`, `drizzle/0001_noisy_celestials.sql`), atomic JSON writes & snapshot rotation (`src/main/features/projects/files.ts`, `repository.ts`, `recovery.ts`, `service.ts`), `projects:*` IPC (`src/shared/ipc/projects.ts`), dirty-exit tracking, and `ProjectsPage` (`/projects`).
+- **Current phase:** none active. **Phase 1.6 complete** (application settings, onboarding, and dashboard). **Phase 1 complete.**
+- **Next command:** `Execute Phase 2.0` (= Phase 2.0 — Biratech workspace and Brand Studio).
+- **Code written:** typed settings schema & IPC (`src/shared/schemas/settings.ts`, `src/shared/ipc/settings.ts`), `SettingsService` (`src/main/features/settings/service.ts`), `detectTool` (`src/main/features/tools/detect.ts`), `SettingsPage`, `OnboardingWizard`, and `DashboardPage`.
 
 ## Completed phases
 
@@ -20,6 +20,7 @@ Last updated: 2026-12-20 (end of Phase 1.5)
 | 1.3 | Rotating JSON-lines logger with redaction, paths/config services, logs IPC, global error handlers, Zustand appStore, DiagnosticsPage | 2026-12-20 |
 | 1.4 | `node:sqlite` client (WAL/FK/quick_check), Drizzle core schema + SQL migration, pre-migration backups, Settings/ActivityLog repos, safeStorage SecretsService | 2026-12-20 |
 | 1.5 | Project v1 schema, atomic project.json saves, rolling autosave snapshots, dirty-exit & corrupt-file recovery, ProjectsPage UI | 2026-12-20 |
+| 1.6 | Typed settings service, FFmpeg/FFprobe detection, 3-step onboarding wizard, real-data DashboardPage, SettingsPage | 2026-12-20 |
 
 ## Active / blocked
 

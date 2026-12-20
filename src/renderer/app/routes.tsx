@@ -1,6 +1,9 @@
 import { Route, Routes } from 'react-router';
+import { DashboardPage } from '../features/dashboard/DashboardPage';
 import { DiagnosticsPage } from '../features/diagnostics/DiagnosticsPage';
+import { OnboardingWizard } from '../features/onboarding/OnboardingWizard';
 import { ProjectsPage } from '../features/projects/ProjectsPage';
+import { SettingsPage } from '../features/settings/SettingsPage';
 import { DesignSystemPage } from './DesignSystemPage';
 import { NotImplemented } from './NotImplemented';
 import { Shell } from './Shell';
@@ -9,16 +12,7 @@ export function AppRoutes() {
   return (
     <Routes>
       <Route element={<Shell />}>
-        <Route
-          index
-          element={
-            <NotImplemented
-              title="Dashboard"
-              description="Workspace overview, recent activity, and quick actions"
-              phase="Phase 1.6"
-            />
-          }
-        />
+        <Route index element={<DashboardPage />} />
         <Route
           path="brand"
           element={
@@ -139,16 +133,8 @@ export function AppRoutes() {
             />
           }
         />
-        <Route
-          path="settings"
-          element={
-            <NotImplemented
-              title="Settings"
-              description="Workspace path, timezone, and local tool configuration"
-              phase="Phase 1.6"
-            />
-          }
-        />
+        <Route path="settings" element={<SettingsPage />} />
+        <Route path="onboarding" element={<OnboardingWizard />} />
         <Route path="projects" element={<ProjectsPage />} />
         <Route path="diagnostics" element={<DiagnosticsPage />} />
         {import.meta.env.DEV && <Route path="design-system" element={<DesignSystemPage />} />}

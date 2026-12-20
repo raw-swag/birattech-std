@@ -2,10 +2,12 @@ import { z } from 'zod';
 import { defineChannel, defineEvent } from './define';
 import { LOG_CHANNELS } from './logs';
 import { PROJECT_CHANNELS } from './projects';
+import { SETTINGS_CHANNELS, SETTINGS_EVENTS } from './settings';
 
 export const IPC_CHANNELS = {
   ...LOG_CHANNELS,
   ...PROJECT_CHANNELS,
+  ...SETTINGS_CHANNELS,
   'app:ping': defineChannel({
     name: 'app:ping',
     request: z.object({
@@ -38,6 +40,7 @@ export type ChannelResponse<K extends ChannelName> = z.infer<ChannelMap[K]['resp
 export const IPC_CHANNEL_NAMES = Object.keys(IPC_CHANNELS) as ChannelName[];
 
 export const IPC_EVENTS = {
+  ...SETTINGS_EVENTS,
   'app:status': defineEvent({
     name: 'app:status',
     payload: z.object({

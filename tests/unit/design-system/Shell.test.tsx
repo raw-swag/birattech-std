@@ -8,16 +8,13 @@ import { AppRoutes } from '@renderer/app/routes';
 afterEach(cleanup);
 
 describe('Shell navigation', () => {
-  it('renders all 14 top-level routes with honest Not implemented yet labels', () => {
+  it('renders top-level routes with honest Not implemented yet labels for unbuilt modules', () => {
     render(
-      <MemoryRouter initialEntries={['/']}>
+      <MemoryRouter initialEntries={['/brand']}>
         <AppRoutes />
       </MemoryRouter>,
     );
 
-    expect(screen.getByText(/Not implemented yet/i)).toBeInTheDocument();
-
-    fireEvent.click(screen.getByRole('link', { name: 'Brand' }));
     expect(screen.getByRole('heading', { name: 'Brand Studio' })).toBeInTheDocument();
     expect(screen.getByText(/Not implemented yet/i)).toBeInTheDocument();
 

@@ -8,8 +8,11 @@ import { AppLogger } from './core/logger';
 import { ensureAppDirectories, resolveAppPaths } from './core/paths';
 import { openDatabase, type DatabaseHandle } from './db/client';
 import { runMigrations } from './db/migrate';
+import { ActivityLogRepository } from './db/repositories/settings';
 import { setLastCleanExit } from './features/projects/recovery';
 import { ProjectsService } from './features/projects/service';
+import { SettingsService } from './features/settings/service';
+import { detectTool } from './features/tools/detect';
 import { emitToRenderer, registerIpcHandlers } from './ipc/register';
 
 protocol.registerSchemesAsPrivileged([
@@ -105,6 +108,8 @@ app.whenReady().then(() => {
   setupPermissionDenyAll(session.defaultSession);
 
   const projectsService = new ProjectsService(dbHandle.db, appPaths.workspaceDir);
+  const settingsService = new SettingsService(dbHandle.db, appPaths.workspaceDir);
+  const activityRepo = new ActivityLogRepository(dbHandle.db);
 
   registerIpcHandlers(
     {
@@ -145,6 +150,27 @@ app.whenReady().then(() => {
       'projects:open': (input) => projectsService.open(input.id),
       'projects:recoveryScan': () => projectsService.recoveryScan(),
       'projects:recover': (input) => projectsService.recover(input.projectId),
+      'settings:getAll': () => settingsService.getAll(),
+      'settings:set': (input) => {
+        const saved = settingsService.set(input.key, input.value);
+        emitToRenderer(mainWindow, 'settings:changed', { key: input.key, value: saved });
+        return { saved: true as const };
+      },
+      'tools:detect': (input) => detectTool(input.tool, input.customPath),
+      'dashboard:summary': () => {
+        const all = projectsService.list({ includeArchived: true, includeTrashed: false });
+        const draftCount = all.filter((p) => p.status === 'draft').length;
+        return {
+          projectCount: all.length,
+          draftCount,
+          recentActivity: activityRepo.recent(10).map((a) => ({
+            id: a.id,
+            at: a.at,
+            type: a.type,
+            summary: a.summary,
+          })),
+        };
+      },
     },
     devServerUrl,
   );

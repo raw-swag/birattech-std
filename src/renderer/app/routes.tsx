@@ -1,4 +1,5 @@
 import { Route, Routes } from 'react-router';
+import { AiHistoryPage } from '../features/ai-history/AiHistoryPage';
 import { AssetLibraryPage } from '../features/assets/AssetLibraryPage';
 import { BrandStudioPage } from '../features/brand/BrandStudioPage';
 import { DashboardPage } from '../features/dashboard/DashboardPage';
@@ -103,6 +104,7 @@ export function AppRoutes() {
         />
         <Route path="settings" element={<SettingsPage />} />
         <Route path="onboarding" element={<OnboardingWizard />} />
+        <Route path="ai-history" element={<AiHistoryPage />} />
         <Route path="projects" element={<ProjectsPage />} />
         <Route path="diagnostics" element={<DiagnosticsPage />} />
         {import.meta.env.DEV && <Route path="design-system" element={<DesignSystemPage />} />}

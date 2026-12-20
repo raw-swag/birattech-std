@@ -61,7 +61,7 @@ Phase 0 is complete. Phase 1 begins with `Execute Phase 1` (= Phase 1.0).
 | 3.4 | Script generation (Script Studio) | 3.3 | complete | `phases/PHASE_03_04.md` |
 | 3.5 | Storyboard generation | 3.4 | complete | `phases/PHASE_03_05.md` |
 | 3.6 | Captions and hashtag generation | 3.4 | complete | `phases/PHASE_03_06.md` |
-| 3.7 | Prompt management and generation history | 3.6 | pending | `phases/PHASE_03_07.md` |
+| 3.7 | Prompt management and generation history | 3.6 | complete | `phases/PHASE_03_07.md` |
 
 ### Phase 4 — Video editor core
 

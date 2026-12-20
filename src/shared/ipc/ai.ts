@@ -66,4 +66,56 @@ export const AI_CHANNELS = {
       error: z.string().optional(),
     }),
   }),
+  'ai:listGenerations': defineChannel({
+    name: 'ai:listGenerations',
+    request: z.object({ limit: z.number().int().min(1).max(200).default(50) }),
+    response: z.object({
+      generations: z.array(
+        z.object({
+          id: z.string(),
+          kind: z.string(),
+          providerId: z.string(),
+          modelName: z.string(),
+          promptTemplateKey: z.string(),
+          valid: z.boolean(),
+          durationMs: z.number().int(),
+          createdAt: z.number().int(),
+        }),
+      ),
+    }),
+  }),
+  'prompts:list': defineChannel({
+    name: 'prompts:list',
+    request: z.object({ key: z.string().optional() }),
+    response: z.object({
+      templates: z.array(
+        z.object({
+          id: z.string(),
+          key: z.string(),
+          version: z.number().int(),
+          kind: z.string(),
+          body: z.string(),
+          active: z.boolean(),
+          createdAt: z.number().int(),
+        }),
+      ),
+    }),
+  }),
+  'prompts:createVersion': defineChannel({
+    name: 'prompts:createVersion',
+    request: z.object({
+      key: z.string().min(1),
+      kind: z.string().min(1),
+      body: z.string().min(1),
+    }),
+    response: z.object({
+      id: z.string(),
+      key: z.string(),
+      version: z.number().int(),
+      kind: z.string(),
+      body: z.string(),
+      active: z.boolean(),
+      createdAt: z.number().int(),
+    }),
+  }),
 } as const;

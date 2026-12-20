@@ -38,6 +38,7 @@ import { getAssetUsagesList } from './features/assets/usage';
 import { BrandService } from './features/brand/service';
 import { setLastCleanExit } from './features/projects/recovery';
 import { ProjectsService } from './features/projects/service';
+import { PromptService } from './features/prompts/service';
 import { ScriptsRepository } from './features/scripts/repository';
 import { SettingsService } from './features/settings/service';
 import { IdeasRepository } from './features/strategy/ideas';
@@ -145,6 +146,7 @@ app.whenReady().then(() => {
   const ideasRepo = new IdeasRepository(dbHandle.db);
   const strategistService = new StrategistService(dbHandle.db);
   const scriptsRepo = new ScriptsRepository(dbHandle.db);
+  const promptService = new PromptService(dbHandle.db);
   const jobRunner = new JobRunner(dbHandle.db, 2, (ev) => {
     emitToRenderer(mainWindow, 'jobs:progress', ev);
   });
@@ -429,6 +431,21 @@ app.whenReady().then(() => {
       'scripts:create': (input) => scriptsRepo.create(input.title, input.content, input.ideaId),
       'scripts:saveVersion': (input) => scriptsRepo.saveNewVersion(input.scriptId, input.content),
       'scripts:lockVersion': (input) => scriptsRepo.lockVersion(input.versionId),
+      'ai:listGenerations': (input) => ({
+        generations: aiRegistry.listGenerations(input.limit).map((g) => ({
+          id: g.id,
+          kind: g.kind,
+          providerId: g.provider_id,
+          modelName: g.model_name,
+          promptTemplateKey: g.prompt_template_key,
+          valid: Boolean(g.valid),
+          durationMs: g.duration_ms,
+          createdAt: g.created_at,
+        })),
+      }),
+      'prompts:list': (input) => ({ templates: promptService.list(input.key) }),
+      'prompts:createVersion': (input) =>
+        promptService.createVersion(input.key, input.kind, input.body, true),
     },
     devServerUrl,
   );
